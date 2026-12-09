@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Matematica finanziaria — Seminario per la quinta</title>
+<link rel="stylesheet" href="../../assets/stile.css">
+<style>
+html,body{height:100%;overflow:hidden}
+body{background:#1b2a3a;background-image:none}
+#palco{position:absolute;left:50%;top:50%;width:1600px;height:900px;transform-origin:0 0;
+  background:var(--carta);overflow:hidden;box-shadow:0 10px 40px rgba(0,0,0,.4)}
+.slide{position:absolute;inset:0;padding:44px 100px 0;opacity:0;visibility:hidden;transition:opacity .45s}
+.slide.attiva{opacity:1;visibility:visible}
+.slide .occhiello{font-size:20px;margin:0 0 6px}
+.slide h2{font-size:52px;line-height:1.1;margin:0;font-weight:600}
+.slide svg.sc{position:absolute;left:100px;top:170px;width:1400px;height:700px}
+svg text{font-family:var(--sans)}
+svg text:not([fill]){fill:var(--inchiostro)}
+svg .serif{font-family:var(--serif)}
+[data-p]{opacity:0;transition:opacity .6s}
+[data-p].vis{opacity:1}
+/* copertina e divisori */
+.copertina,.divisore{display:flex;flex-direction:column;justify-content:center;padding:0 140px}
+.copertina h1{font-size:96px;margin:0 0 20px;line-height:1.05}
+.copertina .sotto{font-size:34px;color:#33465c;margin:0}
+.divisore .num{font-family:var(--sans);font-size:150px;font-weight:700;color:var(--blu);line-height:1}
+.divisore h2{font-size:84px;margin-top:10px}
+.divisore .sotto{font-size:32px;color:#4a5a6d;margin:16px 0 0;max-width:30ch}
+/* comandi */
+#comandi{position:fixed;right:14px;bottom:12px;display:flex;gap:8px;align-items:center;font-family:var(--sans);
+  font-size:14px;color:#c9d3de;z-index:5;opacity:.35;transition:opacity .2s}
+#comandi:hover{opacity:1}
+#comandi button{background:#2c4157;color:#fff;border:0;border-radius:6px;padding:6px 12px;font-size:15px;cursor:pointer}
+#comandi a{color:#c9d3de}
+#barra{position:absolute;left:0;bottom:0;height:6px;background:var(--blu);transition:width .3s}
+</style>
+</head>
+<body>
+<div id="palco">
+
+<!-- ===================== COPERTINA ===================== -->
+<section class="slide copertina" id="s-copertina" data-passi="0">
+  <h1>MATEMATICA FINANZIARIA</h1>
+  <p class="sotto">Risparmiare, investire, chiedere un prestito</p>
+  <svg class="grafico-cop" viewBox="0 0 1320 260" style="width:1320px;height:260px;margin-top:40px">
+    <line x1="0" y1="250" x2="1320" y2="250" stroke="var(--riga)" stroke-width="3"/>
+    <path class="area" d="" fill="var(--blu-chiaro)"/>
+    <path class="traccia" d="" fill="none" stroke="var(--blu)" stroke-width="5" stroke-linejoin="round"/>
+    <circle class="punta" r="9" fill="var(--blu)"/>
+  </svg>
+</section>
+
+<!-- ===================== 1 · DIVISORE ===================== -->
+<section class="slide divisore" id="s-d1" data-passi="0">
+  <div class="num">1</div>
+  <h2>Scommessa o investimento</h2>
+  <p class="sotto">Dove vanno a finire i soldi che si mettono in gioco</p>
+</section>
+
+<!-- ===================== 1 · ROULETTE ===================== -->
+<section class="slide" id="s-banco" data-passi="3">
+  <p class="occhiello">1 &middot; Scommessa o investimento</p>
+  <h2>Il banco vince sempre</h2>
+  <svg class="sc" viewBox="0 0 1400 700">
+    <!-- ruota -->
+    <g class="ruota" transform="translate(170,190)"></g>
+    <text x="170" y="370" text-anchor="middle" font-size="22">18 rosse · 18 nere · 1 verde</text>
+    <text x="170" y="420" text-anchor="middle" font-size="22" fill="var(--grigio)">1000 giocatori</text>
+    <text x="170" y="450" text-anchor="middle" font-size="22" fill="var(--grigio)">ogni giro: 10 € sul rosso</text>
+    <text x="170" y="480" text-anchor="middle" font-size="22" fill="var(--grigio)">se esce rosso: +10 €</text>
+    <text x="170" y="510" text-anchor="middle" font-size="22" fill="var(--grigio)">altrimenti: −10 €</text>
+    <!-- istogramma -->
+    <text x="380" y="30" font-size="26" font-weight="600">Quanto ha in tasca ogni giocatore rispetto all'inizio</text>
+    <text x="1380" y="30" text-anchor="end" font-size="26" class="t-giri" fill="var(--blu)" font-weight="700">giro 0</text>
+    <g class="barre"></g>
+    <line x1="370" y1="470" x2="1390" y2="470" stroke="var(--inchiostro)" stroke-width="2"/>
+    <g class="assex" font-size="19" fill="var(--grigio)"></g>
+    <line class="zero" x1="0" y1="70" x2="0" y2="470" stroke="var(--inchiostro)" stroke-width="2" stroke-dasharray="6,6"/>
+    <g data-p="2">
+      <line class="media" x1="0" y1="80" x2="0" y2="470" stroke="var(--rosso)" stroke-width="4"/>
+      <text class="t-media" x="0" y="70" text-anchor="end" font-size="22" font-weight="700" fill="var(--rosso)"></text>
+      <text class="t-su" x="1380" y="70" text-anchor="end" font-size="22" font-weight="700" fill="var(--verde)"></text>
+    </g>
+    <g data-p="3">
+      <rect x="380" y="560" width="1000" height="120" rx="14" fill="var(--blu-chiaro)"/>
+      <text x="410" y="608" font-size="30" class="serif">guadagno medio a giro =
+        18/37 · 10 − 19/37 · 10 ≈ <tspan font-weight="700" fill="var(--rosso)">− 0,27 €</tspan></text>
+      <text x="410" y="656" font-size="24">Qualcuno vince, ma in media chi gioca perde: ogni giro il banco trattiene il 2,7%.</text>
+    </g>
+  </svg>
+</section>
+
+<!-- ===================== 1 · TORTA ===================== -->
+<section class="slide" id="s-torta" data-passi="2">
+  <p class="occhiello">1 &middot; Scommessa o investimento</p>
+  <h2>Scommettere o investire?</h2>
+  <svg class="sc" viewBox="0 0 1400 700">
+    <text x="330" y="30" text-anchor="middle" font-size="34" font-weight="700">Scommessa</text>
+    <g class="torta-s" transform="translate(330,250)"></g>
+    <text x="330" y="440" text-anchor="middle" font-size="26" class="t-tot-s">totale: 1000 €</text>
+    <text x="330" y="472" text-anchor="middle" font-size="22" fill="var(--grigio)">i soldi passano da una tasca all'altra</text>
+    <g class="leg-s" font-size="20"></g>
+    <line x1="700" y1="0" x2="700" y2="520" stroke="var(--riga)" stroke-width="2"/>
+    <g data-p="1">
+      <text x="1070" y="30" text-anchor="middle" font-size="34" font-weight="700">Investimento</text>
+      <g class="torta-i" transform="translate(1070,250)"></g>
+      <text x="1070" y="440" text-anchor="middle" font-size="26" class="t-tot-i">anno 0 · valore: 1000 €</text>
+      <text x="1070" y="476" text-anchor="middle" font-size="22" fill="var(--grigio)">un'azienda produce: la torta cresce</text>
+      <g class="leg-i" font-size="20"></g>
+    </g>
+    <g data-p="2">
+      <rect x="100" y="545" width="1200" height="130" rx="14" fill="var(--blu-chiaro)"/>
+      <text x="130" y="595" font-size="27"><tspan font-weight="700">Scommessa:</tspan> la torta resta uguale, si spostano le fette. Il banco ne tiene una parte.</text>
+      <text x="130" y="643" font-size="27"><tspan font-weight="700">Investimento:</tspan> la torta cresce. A volte si sgonfia, ma nel lungo periodo cresce.</text>
+    </g>
+  </svg>
+</section>
+
+<div id="barra"></div>
+</div>
+
+<div id="comandi">
+  <a href="../../index.html">sito</a>
+  <button type="button" id="b-ind" aria-label="Indietro">&#9664;</button>
+  <span id="cont">1 / 1</span>
+  <button type="button" id="b-av" aria-label="Avanti">&#9654;</button>
+  <button type="button" id="b-fs" aria-label="Schermo intero">&#x26F6;</button>
+</div>
+
+<script>
+(function(){
+  var NS='http://www.w3.org/2000/svg';
+  function el(tag,attr,padre){var e=document.createElementNS(NS,tag);for(var k in attr)e.setAttribute(k,attr[k]);if(padre)padre.appendChild(e);return e;}
+  function cl(u){return Math.max(0,Math.min(1,u));}
+  function liscio(u){u=cl(u);return u*u*(3-2*u);}
+  function verso(a,b,dt,v){return b+(a-b)*Math.exp(-dt*(v||4));}
+  function fmt(x,dec){var s=Math.abs(x).toFixed(dec||0).split('.');s[0]=s[0].replace(/\B(?=(\d{3})+(?!\d))/g,'.');return (x<0?'−':'')+s.join(',');}
+  function dtDi(st,t){var dt=Math.min(.05,(t-(st.last||t))/1000);st.last=t;return dt;}
+  function tempo(st,t){if(st.t0===null)st.t0=t;return (t-st.t0)/1000;}
+  // generatore pseudocasuale ripetibile
+  function rng(seme){var a=seme>>>0;return function(){a=(a+0x6D2B79F5)>>>0;var t=a;t=Math.imul(t^t>>>15,t|1);t^=t+Math.imul(t^t>>>7,t|61);return ((t^t>>>14)>>>0)/4294967296;};}
+  function settore(r,a0,a1){if(a1-a0>=2*Math.PI-1e-6)return 'M'+(-r)+',0 A'+r+','+r+' 0 1 1 '+r+',0 A'+r+','+r+' 0 1 1 '+(-r)+',0Z';
+    var x0=r*Math.sin(a0),y0=-r*Math.cos(a0),x1=r*Math.sin(a1),y1=-r*Math.cos(a1);
+    return 'M0,0 L'+x0.toFixed(2)+','+y0.toFixed(2)+' A'+r+','+r+' 0 '+(a1-a0>Math.PI?1:0)+' 1 '+x1.toFixed(2)+','+y1.toFixed(2)+'Z';}
+
+  var A={};
+
+  /* ---------- copertina: un indice che cresce ---------- */
+  (function(){
+    var s=document.getElementById('s-copertina'), tr=s.querySelector('.traccia'), ar=s.querySelector('.area'), pt=s.querySelector('.punta');
+    var R=rng(7), Y=[], v=0;
+    for(var i=0;i<=330;i++){v+=0.0045+(R()-.5)*0.05; if(i>150&&i<170)v-=0.02; Y.push(v);}
+    var mn=Math.min.apply(null,Y), mx=Math.max.apply(null,Y);
+    function y(i){return 240-200*(Y[i]-mn)/(mx-mn);}
+    A['s-copertina']={tick:function(t){var n=Math.floor((t*0.06)%380); if(n>330)n=330;
+      var d='M0,'+y(0).toFixed(1);for(var i=1;i<=n;i++)d+=' L'+(i*4)+','+y(i).toFixed(1);
+      tr.setAttribute('d',d);ar.setAttribute('d',d+' L'+(n*4)+',250 L0,250Z');pt.setAttribute('cx',n*4);pt.setAttribute('cy',y(n));}};
+  })();
+
+  /* ---------- roulette: 1000 giocatori ---------- */
+  (function(){
+    var s=document.getElementById('s-banco'), q=function(c){return s.querySelector('.'+c);};
+    // ruota
+    var ru=q('ruota'), rr=el('g',{},ru);
+    el('circle',{r:138,fill:'#6b4a2e'},ru).parentNode.insertBefore(ru.lastChild,rr);
+    for(var k=0;k<37;k++){var a0=k*2*Math.PI/37,a1=(k+1)*2*Math.PI/37;
+      el('path',{d:settore(124,a0,a1),fill:k===0?'var(--verde)':(k%2?'var(--rosso)':'#22262b'),stroke:'#d9c79a','stroke-width':1.5},rr);}
+    el('circle',{r:70,fill:'#8a6a45',stroke:'#d9c79a','stroke-width':3},rr);
+    for(var k=0;k<4;k++)el('line',{x1:0,y1:0,x2:52*Math.cos(k*Math.PI/2),y2:52*Math.sin(k*Math.PI/2),stroke:'#d9c79a','stroke-width':6,'stroke-linecap':'round'},rr);
+    el('circle',{r:12,fill:'#d9c79a'},rr);
+    var pal=el('circle',{r:9,fill:'#fff',stroke:'#999','stroke-width':1},ru);
+    // istogramma
+    var X0=380,BW=20,NB=50,MIN=-1200,LAR=40,Y0=470,H=380, gb=q('barre'), B=[];
+    for(var b=0;b<NB;b++)B.push(el('rect',{x:X0+b*BW+1,y:Y0,width:BW-2,height:0,fill:'var(--blu)'},gb));
+    function xDi(v){return X0+(v-MIN)/LAR*BW;}
+    for(var v=-1000;v<=750;v+=250){var tx=el('text',{x:xDi(v),y:Y0+32,'text-anchor':'middle'},q('assex'));tx.textContent=(v>0?'+':'')+fmt(v)+' €';
+      el('line',{x1:xDi(v),y1:Y0,x2:xDi(v),y2:Y0+8,stroke:'var(--grigio)','stroke-width':2},q('assex'));}
+    q('zero').setAttribute('x1',xDi(0));q('zero').setAttribute('x2',xDi(0));
+    var N=1000, saldo=new Int32Array(N), G=1000, st={giri:0,on:false,last:0,acc:0,ym:1000,ang:0}, R=rng(2026);
+    function giro(){for(var i=0;i<N;i++)saldo[i]+=R()<18/37?10:-10;st.giri++;}
+    function reset(){saldo.fill(0);st.giri=0;R=rng(2026);}
+    A['s-banco']={passo:function(n,anim){
+      if(n===0){reset();st.on=false;}
+      else{st.on=true;if(!anim&&st.giri<G){while(st.giri<G)giro();}}
+    },tick:function(t){
+      var dt=dtDi(st,t);
+      if(st.on&&st.giri<G){st.acc+=dt*40;while(st.acc>=1&&st.giri<G){giro();st.acc-=1;}}
+      st.ang+=dt*(st.on&&st.giri<G?3.2:0.6);
+      rr.setAttribute('transform','rotate('+(st.ang*57.3).toFixed(1)+')');
+      var ab=-st.ang*1.7; pal.setAttribute('cx',(100*Math.cos(ab)).toFixed(1));pal.setAttribute('cy',(100*Math.sin(ab)).toFixed(1));
+      var C=new Array(NB).fill(0), som=0, su=0;
+      for(var i=0;i<N;i++){var b=Math.floor((saldo[i]+LAR/2-MIN)/LAR);b=Math.max(0,Math.min(NB-1,b));C[b]++;som+=saldo[i];if(saldo[i]>0)su++;}
+      var mx=Math.max.apply(null,C);st.ym=verso(st.ym,Math.max(mx,40),dt,3);
+      for(var b=0;b<NB;b++){var h=Math.min(H,H*C[b]/st.ym);B[b].setAttribute('y',Y0-h);B[b].setAttribute('height',h);}
+      var m=som/N, xm=xDi(m-LAR/2+LAR/2);
+      q('t-giri').textContent='giro '+st.giri;
+      q('media').setAttribute('x1',xm);q('media').setAttribute('x2',xm);
+      q('t-media').setAttribute('x',xm-10);q('t-media').textContent='in media: '+fmt(Math.round(m))+' €';
+      q('t-su').textContent=st.giri?'in guadagno: '+Math.round(su/N*100)+'% dei giocatori':'';
+    }};
+  })();
+
+  /* ---------- torta: scommessa e investimento ---------- */
+  (function(){
+    var s=document.getElementById('s-torta'), q=function(c){return s.querySelector('.'+c);};
+    var col=['#1f4e79','#4f86b8','#7fa8cf','#b4cde3','var(--rosso)'];
+    var nomiS=['Anna','Bruno','Carla','Dario','banco'], nomiI=['Anna 40%','Bruno 30%','Carla 20%','Dario 10%'];
+    var PS=[],PI=[];
+    for(var i=0;i<5;i++)PS.push(el('path',{fill:col[i],stroke:'var(--carta)','stroke-width':3},q('torta-s')));
+    for(var i=0;i<4;i++)PI.push(el('path',{fill:col[i],stroke:'var(--carta)','stroke-width':3},q('torta-i')));
+    // legenda sotto ogni torta: una riga
+    nomiS.forEach(function(n,i){var x=130+i*84;el('rect',{x:x,y:-2,width:16,height:16,rx:3,fill:col[i]},q('leg-s'));var t=el('text',{x:x+21,y:13},q('leg-s'));t.textContent=n;});
+    q('leg-s').setAttribute('transform','translate(0,500)');
+    nomiI.forEach(function(n,i){var x=840+i*120;el('rect',{x:x,y:-2,width:16,height:16,rx:3,fill:col[i]},q('leg-i'));var t=el('text',{x:x+21,y:13,'font-size':17},q('leg-i'));t.textContent=n;});
+    q('leg-i').setAttribute('transform','translate(0,500)');
+    // scommessa: 4 giocatori da 200 € e il banco con 200 €
+    var R=rng(11), soldi=[200,200,200,200,200], vis=soldi.slice(), st={last:0,acc:0,t0:null,on:false,acc2:0};
+    function giroS(){for(var i=0;i<4;i++){var b=Math.min(20,soldi[i]);if(b<=0)continue;if(R()<18/37){soldi[i]+=b;soldi[4]-=b;}else{soldi[i]-=b;soldi[4]+=b;}}
+      if(soldi.reduce(function(a,b){return a+b;})!==1000)throw 0;
+      if(soldi[4]>900){soldi=[200,200,200,200,200];}}
+    // investimento: valore anno per anno (circa +6% l'anno, con un brutto anno)
+    var V=[1000],RI=rng(5);for(var y=1;y<=20;y++){var g=1.06+(RI()-.5)*0.16;if(y===12)g=0.82;V.push(V[y-1]*g);}
+    var quote=[.4,.3,.2,.1];
+    A['s-torta']={passo:function(n,anim){st.on=n>=1;if(n>=1&&st.t0===null)st.t0=null;if(n<1)st.t0=null;},tick:function(t){
+      var dt=dtDi(st,t);st.acc+=dt*2.5;while(st.acc>=1){giroS();st.acc-=1;}
+      for(var i=0;i<5;i++)vis[i]=verso(vis[i],soldi[i],dt,5);
+      var tot=vis.reduce(function(a,b){return a+b;}),a=0;
+      for(var i=0;i<5;i++){var da=2*Math.PI*vis[i]/tot;PS[i].setAttribute('d',vis[i]>0.5?settore(100,a,a+da):'');a+=da;}
+      // investimento
+      var e=st.on?tempo(st,t):0, u=(e/1.4)%24, yy=Math.min(20,u), k=Math.floor(yy), f=yy-k, val=k<20?V[k]+(V[k+1]-V[k])*liscio(f):V[20];
+      if(!st.on)val=1000;
+      var r=100*Math.sqrt(val/1000), b=0;
+      for(var i=0;i<4;i++){var da=2*Math.PI*quote[i];PI[i].setAttribute('d',settore(r,b,b+da));b+=da;}
+      q('t-tot-i').textContent='anno '+(st.on?Math.round(yy):0)+' · valore: '+fmt(Math.round(val/10)*10)+' €';
+    }};
+  })();
+
+  /* ---------- motore ---------- */
+  var slides=[].slice.call(document.querySelectorAll('.slide')), cur=0, passo=0;
+  var palco=document.getElementById('palco'), cont=document.getElementById('cont'), barra=document.getElementById('barra');
+  function passi(s){return +s.dataset.passi||0;}
+  function applica(s,n,anim){s.querySelectorAll('[data-p]').forEach(function(e){e.classList.toggle('vis',+e.dataset.p<=n);});
+    var a=A[s.id];if(a&&a.passo)a.passo(n,anim);}
+  function vai(i,n,anim){slides[cur].classList.remove('attiva');cur=i;passo=n;var s=slides[cur];s.classList.add('attiva');
+    applica(s,n,anim);cont.textContent=(cur+1)+' / '+slides.length;barra.style.width=(100*(cur+1)/slides.length)+'%';
+    history.replaceState(null,'','#'+(cur+1));}
+  function avanti(){var s=slides[cur];if(passo<passi(s)){passo++;applica(s,passo,true);}else if(cur<slides.length-1)vai(cur+1,0,true);}
+  function indietro(){if(passo>0){passo--;applica(slides[cur],passo,false);}else if(cur>0)vai(cur-1,passi(slides[cur-1]),false);}
+  function scala(){var k=Math.min(innerWidth/1600,innerHeight/900);
+    palco.style.left=(innerWidth/2-800*k)+'px';palco.style.top=(innerHeight/2-450*k)+'px';palco.style.transform='scale('+k+')';}
+  addEventListener('resize',scala);scala();
+  addEventListener('keydown',function(e){
+    if(['ArrowRight','ArrowDown',' ','PageDown','Enter'].indexOf(e.key)>=0){e.preventDefault();avanti();}
+    else if(['ArrowLeft','ArrowUp','PageUp','Backspace'].indexOf(e.key)>=0){e.preventDefault();indietro();}
+    else if(e.key==='f'||e.key==='F')fs();
+    else if(e.key==='Home')vai(0,0,false);});
+  palco.addEventListener('click',avanti);
+  document.getElementById('b-av').onclick=avanti;document.getElementById('b-ind').onclick=indietro;
+  function fs(){if(!document.fullscreenElement)document.documentElement.requestFullscreen&&document.documentElement.requestFullscreen();else document.exitFullscreen();}
+  document.getElementById('b-fs').onclick=fs;
+  var h=parseInt(location.hash.slice(1),10);vai(h>=1&&h<=slides.length?h-1:0,0,false);
+  (function giro(t){var a=A[slides[cur].id];if(a&&a.tick)a.tick(t);requestAnimationFrame(giro);})(performance.now());
+})();
+</script>
+</body>
+</html>
