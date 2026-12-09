@@ -199,6 +199,38 @@ svg .serif{font-family:var(--serif)}
   </svg>
 </section>
 
+<!-- ===================== 2 · PIL ITALIA ===================== -->
+<section class="slide" id="s-pil" data-passi="2">
+  <h2>Anche in Italia l'economia cresce</h2>
+  <svg class="sc" viewBox="0 0 1400 700">
+    <text x="0" y="24" font-size="25" font-weight="600">Crescita del PIL reale anno per anno</text>
+    <text class="t-anno" x="1040" y="24" text-anchor="end" font-size="25" font-weight="700" fill="var(--blu)"></text>
+    <g class="assi1" font-size="18" fill="var(--grigio)"></g>
+    <g class="barre"></g>
+    <g data-p="1">
+      <text x="0" y="425" font-size="25" font-weight="600">Il PIL complessivo (1995 = 100)</text>
+      <g class="assi2" font-size="18" fill="var(--grigio)"></g>
+      <path class="indice" fill="none" stroke="var(--blu)" stroke-width="5" stroke-linejoin="round"/>
+      <text class="t-ind" font-size="22" font-weight="700" fill="var(--blu)"></text>
+    </g>
+    <text x="0" y="690" font-size="17" fill="var(--grigio)">fonte: Banca Mondiale (World Development Indicators)</text>
+    <g font-size="22">
+      <rect x="1090" y="70" width="22" height="22" fill="var(--verde)"/><text x="1122" y="88">anni in crescita: 24</text>
+      <rect x="1090" y="105" width="22" height="22" fill="var(--rosso)"/><text x="1122" y="123">anni in calo: 5</text>
+      <text x="1090" y="158" fill="var(--grigio)">2014: crescita zero</text>
+    </g>
+    <g data-p="2">
+      <rect x="1080" y="400" width="320" height="250" rx="14" fill="var(--blu-chiaro)"/>
+      <text x="1100" y="440" font-size="22">La produttività cresce poco,</text>
+      <text x="1100" y="472" font-size="22">ma l'economia italiana</text>
+      <text x="1100" y="504" font-size="22">nel complesso cresce:</text>
+      <text x="1100" y="550" font-size="30" font-weight="700" fill="var(--blu)">+22% in 30 anni</text>
+      <text x="1100" y="590" font-size="19" fill="var(--grigio)">nonostante tre crisi:</text>
+      <text x="1100" y="618" font-size="19" fill="var(--grigio)">2008-09, 2012-13, Covid</text>
+    </g>
+  </svg>
+</section>
+
 <!-- ===================== 3 · DIVISORE ===================== -->
 <section class="slide divisore" id="s-d3" data-passi="0">
   <div class="num">3</div>
@@ -924,6 +956,39 @@ svg .serif{font-family:var(--serif)}
       q('it-anno').textContent=Math.round(a);
       if(st.n>=1&&st.t1===null)st.t1=t;var e1=st.t1===null?0:(t-st.t1)/1000;
       BR.forEach(function(b,i){var u=liscio(e1/1.2-i*0.15), w=3.6*b.w*u;b.r.setAttribute('width',w);b.v.setAttribute('x',1030+w);b.v.textContent=u>0.05?fmt(b.w*u,1):'';});
+    }};
+  })();
+
+  /* ---------- PIL italiano ---------- */
+  (function(){
+    var s=document.getElementById('s-pil'), q=function(c){return s.querySelector('.'+c);};
+    // crescita reale del PIL, Banca Mondiale (WDI), 1996-2025
+    var G=[1.35,1.93,1.80,1.68,3.88,2.01,0.27,0.07,1.47,0.76,1.80,1.46,-1.02,-5.31,1.53,0.70,-3.13,-1.82,0.0,0.89,1.24,1.60,0.83,0.43,-8.87,8.93,4.82,0.92,0.78,0.54];
+    var I=[100];G.forEach(function(g){I.push(I[I.length-1]*(1+g/100));});
+    var X0=80,X1=1040,W=(X1-X0)/30;function cx(k){return X0+(k+0.5)*W;}
+    var Y0=205,K=14; // zero e px per punto percentuale
+    var g1=q('assi1');
+    [-10,-5,0,5,10].forEach(function(v){var y=Y0-v*K;el('line',{x1:X0,y1:y,x2:X1,y2:y,stroke:v?'var(--riga)':'var(--inchiostro)','stroke-width':v?1:2},g1);
+      var t=el('text',{x:X0-10,y:y+6,'text-anchor':'end'},g1);t.textContent=(v>0?'+':'')+v+'%';});
+    [1996,2000,2005,2010,2015,2020,2025].forEach(function(a){var t=el('text',{x:cx(a-1996),y:Y0+10*K+30,'text-anchor':'middle'},g1);t.textContent=a;});
+    var gb=q('barre'),B=[];
+    G.forEach(function(g,k){var r=el('rect',{x:cx(k)-W*0.38,width:W*0.76,y:Y0,height:0,fill:g>0?'var(--verde)':(g<0?'var(--rosso)':'var(--grigio)')},gb);
+      var t=el('text',{x:cx(k),'text-anchor':'middle','font-size':15,'font-weight':700,fill:g<0?'var(--rosso)':'var(--verde)',opacity:0},gb);
+      if(g<-1||g>3.5){t.textContent=(g>0?'+':'')+fmt(g,1).replace('−','−');}
+      B.push({r:r,t:t,g:g});});
+    var YB=655,YT=470;function py(v){return YB-(v-95)/(125-95)*(YB-YT);}
+    var g2=q('assi2');[100,110,120].forEach(function(v){el('line',{x1:X0,y1:py(v),x2:X1,y2:py(v),stroke:v===100?'var(--inchiostro)':'var(--riga)','stroke-width':v===100?2:1},g2);var t=el('text',{x:X0-10,y:py(v)+6,'text-anchor':'end'},g2);t.textContent=v;});
+    function px(k){return k===0?X0:cx(k-1);}
+    var st={t0:null,n:0};
+    A['s-pil']={passo:function(n){st.n=n;if(n===0)st.t0=null;},tick:function(t){
+      var e=tempo(st,t), e1=avvio(st,st.n,1,t), a=Math.min(30,e*4.5);
+      B.forEach(function(b,k){var u=liscio(a-k), h=Math.abs(b.g)*K*u;b.r.setAttribute('y',b.g>=0?Y0-h:Y0);b.r.setAttribute('height',h);
+        b.t.setAttribute('opacity',u>=1?1:0);b.t.setAttribute('y',b.g>=0?Y0-h-8:Y0+h+18);});
+      q('t-anno').textContent=a<1?'':'anno '+(1995+Math.ceil(Math.min(a,30)));
+      var b=Math.min(30,e1*4.5), d='';for(var k=0;k<=Math.floor(b);k++)d+=(k?' L':'M')+px(k).toFixed(1)+','+py(I[k]).toFixed(1);
+      q('indice').setAttribute('d',st.n>=1?d:'');var kk=Math.floor(b);
+      q('t-ind').setAttribute('x',px(kk)+(kk>26?-10:10));q('t-ind').setAttribute('y',py(I[kk])-14);q('t-ind').setAttribute('text-anchor',kk>26?'end':'start');
+      q('t-ind').textContent=st.n>=1?fmt(I[kk],0):'';
     }};
   })();
 
