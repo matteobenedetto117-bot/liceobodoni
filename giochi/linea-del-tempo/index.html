@@ -40,6 +40,14 @@
   #fine { text-align:center; padding:20px 0; }
   #fine h2 { margin:0 0 6px; font-size:1.6rem; color:var(--ok); }
   .hidden { display:none !important; }
+  .scelta { background:var(--card); border-radius:18px; box-shadow:0 6px 28px rgba(20,30,60,.10); padding:26px; text-align:center; }
+  .scelta h2 { margin:0 0 18px; }
+  .opz { display:flex; gap:16px; justify-content:center; flex-wrap:wrap; }
+  .opz button { width:260px; padding:22px; background:#eef2ff; color:var(--accent2); display:flex; flex-direction:column; gap:6px; font-size:1.2rem; }
+  .opz button:hover { background:#dfe7ff; }
+  .opz button span { font-weight:400; font-size:.95rem; color:var(--muted); }
+  #vCompleta { background:var(--sabbia); color:#7a5a12; }
+  #vCompleta:hover { background:#f6e8c6; }
 
   @media (max-width:640px) {
     .carta { width:118px; padding:8px; }
@@ -49,9 +57,13 @@
     .pesca .ico { width:60px; height:60px; }
     .pesca .testo { font-size:1.1rem; }
   }
+  .home-sito { position:fixed; left:14px; bottom:14px; z-index:5; background:#fff; color:#1e3fb0; text-decoration:none; font-weight:600; font-size:.95rem; padding:9px 14px; border-radius:22px; box-shadow:0 3px 14px rgba(20,30,60,.18); }
+  .home-sito:hover { background:#eef2ff; }
+  body { padding-bottom:64px; }
 </style>
 </head>
 <body>
+<a class="home-sito" href="../../index.html">← Home del sito</a>
 <div class="foglio">
   <header>
     <h1>⏳ Linea del tempo</h1>
@@ -59,7 +71,15 @@
     <button class="primary" id="nuova">🔄 Nuova partita</button>
   </header>
 
-  <div class="pesca" id="pesca">
+  <div class="scelta" id="scelta">
+    <h2>Scegli la versione</h2>
+    <div class="opz">
+      <button id="vFacile"><b>Semplificata</b><span>70 avvenimenti tra i più conosciuti</span></button>
+      <button id="vCompleta"><b>Completa</b><span>tutti i 120 avvenimenti</span></button>
+    </div>
+  </div>
+
+  <div class="pesca hidden" id="pesca">
     <div class="ico" id="pIco"></div>
     <div>
       <div class="testo" id="pTesto"></div>
@@ -71,8 +91,8 @@
     <p class="stato" id="fineMsg"></p>
   </div>
 
-  <div class="linea" id="linea"></div>
-  <div class="freccia">← più antico &nbsp;·&nbsp; più recente →</div>
+  <div class="linea hidden" id="linea"></div>
+  <div class="freccia hidden" id="freccia">← più antico &nbsp;·&nbsp; più recente →</div>
 </div>
 
 <script>
@@ -247,6 +267,12 @@ const EVENTI = [
   [2016, "Il Regno Unito vota per uscire dall'UE (Brexit)", "bandiera"]
 ].sort((a, b) => a[0] - b[0]);
 
+// Versione semplificata: gli avvenimenti più conosciuti (per anno; due esclusi negli anni doppi)
+const FACILI = new Set([-2560,-1323,-776,-753,-323,-221,-218,-44,-27,1,79,476,800,1096,1226,1271,1321,1348,1453,1455,1492,1503,1512,1517,1522,1610,1616,1633,1687,1756,1776,1789,1800,1804,1815,1825,1827,1859,1860,1861,1871,1876,1879,1886,1895,1896,1903,1905,1912,1914,1917,1918,1928,1929,1939,1945,1946,1948,1957,1961,1963,1969,1982,1989,1991,2001,2002,2006,2007,2020]);
+const ESCLUSI_FACILE = ["Seconda guerra d'indipendenza italiana", "Le donne italiane votano per la prima volta"];
+const SEMPLICE = EVENTI.filter(e => FACILI.has(e[0]) && !ESCLUSI_FACILE.includes(e[1]));
+let elenco = EVENTI, versione = "";
+
 const N = 12;   // avvenimenti da piazzare oltre a quello iniziale
 const $ = id => document.getElementById(id);
 let linea = [], coda = [], errori = 0, piazzati = 0, ultima = -1;
@@ -261,13 +287,13 @@ function annoTxt(e) {
 function nuova() {
   // pesca N+1 avvenimenti con anni tutti diversi
   const anni = new Set(), m = [];
-  for (const e of EVENTI.slice().sort(() => Math.random() - .5)) {
+  for (const e of elenco.slice().sort(() => Math.random() - .5)) {
     if (!anni.has(e[0])) { anni.add(e[0]); m.push(e); }
     if (m.length === N + 1) break;
   }
   linea = [m[0]]; coda = m.slice(1);
   errori = 0; piazzati = 0; ultima = 0;
-  $("fine").classList.add("hidden"); $("pesca").classList.remove("hidden");
+  $("fine").classList.add("hidden"); $("scelta").classList.add("hidden"); $("pesca").classList.remove("hidden"); $("linea").classList.remove("hidden"); $("freccia").classList.remove("hidden");
   disegna();
 }
 
@@ -287,11 +313,11 @@ function disegna() {
   if (finita) {
     $("pesca").classList.add("hidden"); $("fine").classList.remove("hidden");
     $("fineMsg").textContent = errori === 0 ? "Tutti piazzati senza errori!" : `Tutti piazzati con ${errori} ${errori === 1 ? "errore" : "errori"}.`;
-    $("stato").textContent = `${N} su ${N}`;
+    $("stato").textContent = `${versione} · ${N} su ${N}`;
   } else {
     $("pIco").innerHTML = svg(coda[0][2]);
     $("pTesto").textContent = coda[0][1];
-    $("stato").textContent = `Avvenimento ${piazzati + 1} di ${N} · errori: ${errori}`;
+    $("stato").textContent = `${versione} · avvenimento ${piazzati + 1} di ${N} · errori: ${errori}`;
   }
 }
 
@@ -316,12 +342,18 @@ function prova(pos, b) {
   } else {
     errori++;
     b.classList.add("no"); b.textContent = "✗";
-    $("stato").textContent = `Avvenimento ${piazzati + 1} di ${N} · errori: ${errori}`;
+    $("stato").textContent = `${versione} · avvenimento ${piazzati + 1} di ${N} · errori: ${errori}`;
   }
 }
 
-$("nuova").onclick = nuova;
-nuova();
+function scegli() {
+  ["pesca", "fine", "linea", "freccia"].forEach(id => $(id).classList.add("hidden"));
+  $("scelta").classList.remove("hidden"); $("stato").textContent = "";
+}
+$("vFacile").onclick = () => { elenco = SEMPLICE; versione = "Semplificata"; nuova(); };
+$("vCompleta").onclick = () => { elenco = EVENTI; versione = "Completa"; nuova(); };
+$("nuova").onclick = scegli;
+scegli();
 </script>
 </body>
 </html>
