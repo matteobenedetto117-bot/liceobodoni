@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Linea del tempo</title>
+<style>
+  :root { --bg:#f4f6fa; --card:#fff; --ink:#1d2433; --muted:#6b7488; --accent:#2f5bea; --accent2:#1e3fb0; --ok:#1c8a4f; --bad:#d23b3b; --sabbia:#fbf4e4; --oro:#b8862b; }
+  * { box-sizing:border-box; }
+  body { margin:0; font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif; background:var(--bg); color:var(--ink); min-height:100vh; padding:16px; }
+  .foglio { max-width:1200px; margin:0 auto; }
+  header { display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:14px; }
+  h1 { margin:0; font-size:1.6rem; }
+  .stato { color:var(--muted); }
+  button { font:inherit; font-weight:600; cursor:pointer; border:0; border-radius:12px; padding:10px 16px; }
+  .primary { background:var(--accent); color:#fff; }
+  .primary:hover { background:var(--accent2); }
+
+  /* Carta da piazzare */
+  .pesca { display:flex; align-items:center; gap:18px; background:var(--sabbia); border:2px dashed var(--oro); border-radius:18px; padding:14px 20px; margin-bottom:18px; min-height:120px; }
+  .pesca .ico { width:84px; height:84px; flex:none; color:#7a5a12; }
+  .pesca .testo { font-size:1.35rem; font-weight:700; }
+  .pesca .aiuto { color:var(--muted); font-size:.95rem; margin-top:4px; }
+
+  /* Linea */
+  .linea { display:flex; flex-wrap:wrap; align-items:stretch; row-gap:16px; background:var(--card); border-radius:18px; box-shadow:0 6px 28px rgba(20,30,60,.10); padding:18px; }
+  .carta { width:150px; background:#fff; border:2px solid #d9deea; border-radius:14px; padding:10px; text-align:center; display:flex; flex-direction:column; align-items:center; gap:4px; }
+  .carta .ico { width:52px; height:52px; color:#3a4560; }
+  .carta .t { font-size:.88rem; font-weight:600; line-height:1.25; }
+  .carta .anno { margin-top:auto; font-weight:800; color:var(--oro); font-size:1.05rem; }
+  .carta.nuova { animation:entra .5s; border-color:var(--ok); }
+  @keyframes entra { from{transform:scale(.6); opacity:0} to{transform:none; opacity:1} }
+  .slot { width:40px; margin:0 4px; border-radius:10px; background:#eef2ff; color:var(--accent2); font-size:1.5rem; font-weight:800; display:flex; align-items:center; justify-content:center; cursor:pointer; border:2px dashed #b9c6f5; transition:background .15s; padding:0; }
+  .slot:hover { background:#dfe7ff; }
+  .slot.no { background:#fde2e2; color:var(--bad); border-color:#f3a5a5; cursor:default; animation:scuoti .4s; }
+  @keyframes scuoti { 0%,100%{transform:translateX(0)} 25%{transform:translateX(-5px)} 75%{transform:translateX(5px)} }
+  .slot.off { visibility:hidden; }
+  .freccia { color:var(--muted); font-size:.85rem; margin-top:10px; text-align:center; }
+
+  #fine { text-align:center; padding:20px 0; }
+  #fine h2 { margin:0 0 6px; font-size:1.6rem; color:var(--ok); }
+  .hidden { display:none !important; }
+
+  @media (max-width:640px) {
+    .carta { width:118px; padding:8px; }
+    .carta .ico { width:40px; height:40px; }
+    .carta .t { font-size:.8rem; }
+    .slot { width:30px; margin:0 2px; }
+    .pesca .ico { width:60px; height:60px; }
+    .pesca .testo { font-size:1.1rem; }
+  }
+</style>
+</head>
+<body>
+<div class="foglio">
+  <header>
+    <h1>⏳ Linea del tempo</h1>
+    <span class="stato" id="stato"></span>
+    <button class="primary" id="nuova">🔄 Nuova partita</button>
+  </header>
+
+  <div class="pesca" id="pesca">
+    <div class="ico" id="pIco"></div>
+    <div>
+      <div class="testo" id="pTesto"></div>
+      <div class="aiuto">Tocca lo spazio + della linea in cui va messo</div>
+    </div>
+  </div>
+  <div id="fine" class="hidden">
+    <h2>Linea completata! 🎉</h2>
+    <p class="stato" id="fineMsg"></p>
+  </div>
+
+  <div class="linea" id="linea"></div>
+  <div class="freccia">← più antico &nbsp;·&nbsp; più recente →</div>
+</div>
+
+<script>
+// ---------- Icone (64×64, tratto) ----------
+const S = 'fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"';
+const ICONE = {
+  tavoletta: `<rect x="14" y="8" width="36" height="48" rx="6" ${S}/><path d="M22 20l4 4M30 20l4 4M38 20l4 4M22 32l6 0M34 30l4 6M22 44l4-4M32 44h10" ${S}/>`,
+  piramide: `<path d="M6 54L32 10l26 44z" ${S}/><path d="M32 10l6 44M14 40h26" ${S}/><circle cx="50" cy="14" r="5" ${S}/>`,
+  maschera: `<path d="M16 10h32v18c0 14-7 26-16 26S16 42 16 28z" ${S}/><path d="M16 18h32M24 28h4M36 28h4M28 42h8M24 10v-4h16v4" ${S}/>`,
+  anelli: `<circle cx="16" cy="26" r="9" ${S}/><circle cx="32" cy="26" r="9" ${S}/><circle cx="48" cy="26" r="9" ${S}/><circle cx="24" cy="38" r="9" ${S}/><circle cx="40" cy="38" r="9" ${S}/>`,
+  colonne: `<path d="M8 22L32 8l24 14zM10 56h44M14 26v26M26 26v26M38 26v26M50 26v26" ${S}/>`,
+  spada: `<path d="M44 8l12 0 0 12-26 26-12-12z" ${S}/><path d="M14 38l12 12M18 46l-8 8M10 46l8 8" ${S}/>`,
+  elmo: `<path d="M12 40c0-16 9-28 20-28s20 12 20 28v12H40V38H24v14H12z" ${S}/><path d="M32 12V4M26 4h12" ${S}/>`,
+  pergamena: `<path d="M16 10h30a6 6 0 0 1 6 6v34a6 6 0 0 1-6 6H18" ${S}/><path d="M16 10a6 6 0 0 0-6 6v4h12v-4a6 6 0 0 0-6-6zM22 20v30a6 6 0 0 1-6 6M28 22h16M28 30h16M28 38h12" ${S}/>`,
+  corona: `<path d="M10 46L6 18l14 12 12-18 12 18 14-12-4 28z" ${S}/><path d="M10 54h44" ${S}/><circle cx="32" cy="36" r="3" ${S}/>`,
+  vulcano: `<path d="M4 56l18-28h20l18 28z" ${S}/><path d="M26 28c-4-8 2-12 6-12s10 4 6 12M30 12c0-4 4-6 6-4M22 10c-2-2 0-6 4-4" ${S}/>`,
+  libro: `<path d="M32 16c-8-6-18-6-24-4v38c6-2 16-2 24 4 8-6 18-6 24-4V12c-6-2-16-2-24 4zM32 16v38" ${S}/>`,
+  nave: `<path d="M8 44h48l-8 12H16z" ${S}/><path d="M32 44V6M32 10l16 14H32M32 14L18 30h14" ${S}/><path d="M4 60c6-3 10-3 14 0s8 3 14 0 10-3 14 0 8 3 14 0" ${S}/>`,
+  pennello: `<path d="M44 6l14 14-20 20-14-14z" ${S}/><path d="M24 26c-8 2-10 10-12 16-2 5-6 8-8 10 10 2 22 0 26-8 2-4 2-8 0-10" ${S}/>`,
+  stampa: `<rect x="8" y="30" width="48" height="16" rx="3" ${S}/><path d="M18 30V8h28v22M22 16h20M22 22h14M14 46v10h36V46" ${S}/>`,
+  telescopio: `<path d="M8 30l36-16 4 10-36 16z" ${S}/><path d="M44 14l8-3 4 10-8 3M26 34l-10 22M30 32l10 24" ${S}/>`,
+  mela: `<path d="M32 18c-12-6-24 2-22 18 2 14 10 22 16 20 4-1 8-1 12 0 6 2 14-6 16-20 2-16-10-24-22-18z" ${S}/><path d="M32 18c0-6 2-10 6-12M34 12c6-4 12-2 12 2-4 2-8 2-12-2" ${S}/>`,
+  treno: `<rect x="10" y="22" width="30" height="22" rx="3" ${S}/><path d="M40 30h12v14H40M16 22V10h12v12M46 30V18" ${S}/><circle cx="18" cy="50" r="6" ${S}/><circle cx="40" cy="50" r="6" ${S}/><path d="M2 58h60" ${S}/>`,
+  bandiera: `<path d="M12 58V6" ${S}/><path d="M12 8h40v26H12" ${S}/><path d="M25 8v26M38 8v26" ${S}/>`,
+  fulmine: `<path d="M36 4L14 36h16l-4 24 24-34H34z" ${S}/>`,
+  telefono: `<path d="M14 8c-6 4-8 12-2 22 6 12 14 20 24 26 10 6 18 4 22-2l-10-10-8 6c-6-2-14-10-16-16l6-8z" ${S}/>`,
+  lampadina: `<path d="M32 6c-11 0-18 8-18 18 0 8 6 12 8 18h20c2-6 8-10 8-18 0-10-7-18-18-18zM24 48h16M26 54h12M28 30l4 6 4-6" ${S}/>`,
+  antenna: `<path d="M32 30L20 58M32 30l12 28M24 48h16" ${S}/><circle cx="32" cy="26" r="4" ${S}/><path d="M22 16a14 14 0 0 0 0 20M42 16a14 14 0 0 1 0 20M14 8a26 26 0 0 0 0 36M50 8a26 26 0 0 1 0 36" ${S}/>`,
+  aereo: `<path d="M6 34l22-4 10-20h6l-4 20 18-2 4-6h4l-2 10 2 10h-4l-4-6-18-2 4 20h-6L28 34 6 32z" ${S}/>`,
+  atomo: `<circle cx="32" cy="32" r="4" ${S}/><ellipse cx="32" cy="32" rx="26" ry="10" ${S}/><ellipse cx="32" cy="32" rx="26" ry="10" transform="rotate(60 32 32)" ${S}/><ellipse cx="32" cy="32" rx="26" ry="10" transform="rotate(120 32 32)" ${S}/>`,
+  provetta: `<path d="M24 6h16M28 6v18L12 52c-2 4 0 6 4 6h32c4 0 6-2 4-6L36 24V6M18 42h28" ${S}/>`,
+  dna: `<path d="M20 4c0 14 24 18 24 28S20 46 20 60M44 4c0 14-24 18-24 28s24 14 24 28M24 12h16M22 24h20M22 40h20M24 52h16" ${S}/>`,
+  razzo: `<path d="M32 4c10 8 14 20 12 36H20C18 24 22 12 32 4z" ${S}/><circle cx="32" cy="22" r="5" ${S}/><path d="M20 32l-8 12h10M44 32l8 12H42M26 46l6 14 6-14" ${S}/>`,
+  luna: `<path d="M40 8a24 24 0 1 0 16 36A20 20 0 0 1 40 8z" ${S}/><path d="M22 34l6-12 6 12M28 22v-8l8 3-8 3" ${S}/>`,
+  globo: `<circle cx="32" cy="32" r="24" ${S}/><path d="M8 32h48M32 8c-8 8-10 16-10 24s2 16 10 24M32 8c8 8 10 16 10 24s-2 16-10 24M12 20h40M12 44h40" ${S}/>`,
+  muro: `<path d="M6 14h52v40H6zM6 24h52M6 34h52M6 44h52M18 14v10M34 14v10M50 14v10M26 24v10M42 24v10M18 34v10M34 34v10M50 34v10M26 44v10M42 44v10" ${S}/>`,
+  moneta: `<circle cx="32" cy="32" r="24" ${S}/><path d="M42 22a12 12 0 1 0 0 20M18 28h18M18 36h18" ${S}/>`,
+  smartphone: `<rect x="18" y="4" width="28" height="56" rx="6" ${S}/><path d="M28 10h8M28 52h8" ${S}/>`,
+  auto: `<path d="M6 42v-8l6-2 8-12h22l10 12 6 2v8z" ${S}/><circle cx="18" cy="44" r="6" ${S}/><circle cx="46" cy="44" r="6" ${S}/><path d="M22 22v10M14 32h40" ${S}/>`,
+  tv: `<rect x="6" y="16" width="52" height="36" rx="5" ${S}/><path d="M22 4l10 12 10-12M14 24h28v20H14zM50 28v2M50 36v2" ${S}/>`,
+  ghiaccio: `<path d="M6 56l14-30 8 10 10-24 20 44z" ${S}/><path d="M38 12v-8l10 4-10 4" ${S}/>`,
+  fiamma: `<path d="M32 4c4 12 18 18 18 34a18 18 0 0 1-36 0c0-8 4-12 8-16 0 6 2 10 6 10 0-12 2-20 4-28z" ${S}/>`,
+  castello: `<path d="M8 56V20h10v8h8v-8h12v8h8v-8h10v36z" ${S}/><path d="M26 56V42a6 6 0 0 1 12 0v14M8 20v-6h4v4h2v-4h4v6M46 20v-6h4v4h2v-4h4v6" ${S}/>`,
+  stella: `<path d="M32 6l7 16 17 2-13 11 4 17-15-9-15 9 4-17L8 24l17-2z" ${S}/>`,
+  pecora: `<path d="M16 26c-6 0-10 6-8 12 2 6 8 8 12 6 4 6 16 6 20 0 6 2 12-2 12-8s-4-10-10-10c-2-6-10-8-14-4-4-4-12-2-12 4z" ${S}/><path d="M22 46v10M42 46v10M50 26c4 0 8 2 8 6" ${S}/>`,
+  nota: `<path d="M24 48V12l30-6v36" ${S}/><ellipse cx="17" cy="48" rx="8" ry="6" ${S}/><ellipse cx="47" cy="42" rx="8" ry="6" ${S}/><path d="M24 22l30-6" ${S}/>`,
+  pallone: `<circle cx="32" cy="32" r="24" ${S}/><path d="M32 22l9 7-3 11H26l-3-11zM32 22V9M41 29l12-4M38 40l7 11M26 40l-7 11M23 29l-12-4" ${S}/>`,
+  buconero: `<circle cx="32" cy="32" r="10" fill="currentColor"/><ellipse cx="32" cy="32" rx="28" ry="10" ${S}/><path d="M22 18a16 16 0 0 1 20 0" ${S}/>`
+};
+
+// ---------- Avvenimenti: [anno, testo, icona, circa?] (anni negativi = a.C.) ----------
+const EVENTI = [
+  [-3200, "Nasce la scrittura cuneiforme in Mesopotamia", "tavoletta", 1],
+  [-2560, "Costruzione della piramide di Cheope", "piramide", 1],
+  [-1323, "Morte del faraone Tutankhamon", "maschera", 1],
+  [-776, "Prime Olimpiadi dell'antica Grecia", "anelli"],
+  [-753, "Fondazione di Roma (data tradizionale)", "colonne"],
+  [-509, "Nasce la Repubblica romana", "colonne"],
+  [-490, "Battaglia di Maratona", "elmo"],
+  [-480, "Battaglia delle Termopili", "elmo"],
+  [-399, "Morte di Socrate", "pergamena"],
+  [-323, "Morte di Alessandro Magno", "corona"],
+  [-218, "Annibale attraversa le Alpi con gli elefanti", "spada"],
+  [-44, "Assassinio di Giulio Cesare", "spada"],
+  [-27, "Augusto diventa il primo imperatore romano", "corona"],
+  [1, "Nascita di Cristo (data tradizionale)", "stella"],
+  [79, "Eruzione del Vesuvio: Pompei viene sepolta", "vulcano"],
+  [313, "Editto di Milano: libertà di culto per i cristiani", "pergamena"],
+  [476, "Caduta dell'Impero romano d'Occidente", "colonne"],
+  [800, "Incoronazione di Carlo Magno", "corona"],
+  [1088, "Nasce l'Università di Bologna", "libro"],
+  [1096, "Inizia la prima crociata", "spada"],
+  [1215, "Magna Carta in Inghilterra", "pergamena"],
+  [1271, "Marco Polo parte per la Cina", "globo"],
+  [1321, "Morte di Dante Alighieri", "libro"],
+  [1348, "La peste nera devasta l'Europa", "castello"],
+  [1453, "Caduta di Costantinopoli", "castello"],
+  [1455, "Gutenberg stampa la Bibbia a caratteri mobili", "stampa", 1],
+  [1492, "Cristoforo Colombo arriva in America", "nave"],
+  [1503, "Leonardo inizia a dipingere la Gioconda", "pennello", 1],
+  [1512, "Michelangelo completa la volta della Cappella Sistina", "pennello"],
+  [1517, "Lutero affigge le 95 tesi", "pergamena"],
+  [1522, "Si conclude il primo giro del mondo in nave (Magellano)", "nave"],
+  [1543, "Copernico pubblica la teoria eliocentrica", "globo"],
+  [1610, "Galileo scopre le lune di Giove con il cannocchiale", "telescopio"],
+  [1633, "Processo a Galileo Galilei", "telescopio"],
+  [1687, "Newton pubblica la legge di gravitazione universale", "mela"],
+  [1752, "Franklin e l'esperimento dell'aquilone nel temporale", "fulmine"],
+  [1769, "Watt brevetta la sua macchina a vapore", "treno"],
+  [1776, "Dichiarazione d'indipendenza degli Stati Uniti", "pergamena"],
+  [1789, "Presa della Bastiglia: inizia la Rivoluzione francese", "castello"],
+  [1800, "Alessandro Volta inventa la pila", "fulmine"],
+  [1804, "Napoleone si incorona imperatore", "corona"],
+  [1815, "Battaglia di Waterloo", "elmo"],
+  [1825, "Prima ferrovia pubblica a vapore in Inghilterra", "treno"],
+  [1848, "Statuto Albertino nel Regno di Sardegna", "pergamena"],
+  [1859, "Darwin pubblica L'origine delle specie", "libro"],
+  [1860, "Spedizione dei Mille di Garibaldi", "nave"],
+  [1861, "Proclamazione del Regno d'Italia", "bandiera"],
+  [1865, "Fine della guerra di secessione americana", "elmo"],
+  [1869, "Apertura del canale di Suez", "nave"],
+  [1871, "Roma diventa capitale d'Italia", "bandiera"],
+  [1876, "Bell brevetta il telefono", "telefono"],
+  [1879, "Edison realizza la lampadina", "lampadina"],
+  [1886, "Benz costruisce la prima automobile", "auto"],
+  [1895, "Marconi trasmette i primi segnali radio", "antenna"],
+  [1896, "Prime Olimpiadi moderne ad Atene", "anelli"],
+  [1903, "Primo volo dei fratelli Wright", "aereo"],
+  [1905, "Einstein pubblica la relatività ristretta", "atomo"],
+  [1911, "Amundsen raggiunge il Polo Sud", "ghiaccio"],
+  [1912, "Naufragio del Titanic", "nave"],
+  [1914, "Inizia la prima guerra mondiale", "elmo"],
+  [1917, "Rivoluzione russa", "bandiera"],
+  [1918, "Finisce la prima guerra mondiale", "elmo"],
+  [1927, "Lindbergh attraversa l'Atlantico in aereo da solo", "aereo"],
+  [1928, "Fleming scopre la penicillina", "provetta"],
+  [1929, "Crollo della Borsa di Wall Street", "moneta"],
+  [1939, "Inizia la seconda guerra mondiale", "elmo"],
+  [1945, "Finisce la seconda guerra mondiale", "elmo"],
+  [1946, "Referendum: l'Italia diventa una Repubblica", "bandiera"],
+  [1948, "Entra in vigore la Costituzione italiana", "pergamena"],
+  [1953, "Scoperta della struttura a doppia elica del DNA", "dna"],
+  [1954, "Iniziano le trasmissioni televisive della RAI", "tv"],
+  [1957, "Lancio dello Sputnik, primo satellite artificiale", "razzo"],
+  [1960, "Olimpiadi di Roma", "anelli"],
+  [1961, "Gagarin è il primo uomo nello spazio", "razzo"],
+  [1963, "Assassinio di John F. Kennedy", "bandiera"],
+  [1969, "Primo uomo sulla Luna", "luna"],
+  [1986, "Incidente nucleare di Chernobyl", "atomo"],
+  [1989, "Caduta del muro di Berlino", "muro"],
+  [1990, "Lancio del telescopio spaziale Hubble", "telescopio"],
+  [1991, "Nasce il World Wide Web", "globo"],
+  [1996, "Nasce la pecora Dolly, primo mammifero clonato", "pecora"],
+  [2001, "Attentato alle Torri Gemelle", "fiamma"],
+  [2002, "L'euro entra in circolazione", "moneta"],
+  [2007, "Presentazione del primo iPhone", "smartphone"],
+  [2012, "Scoperta del bosone di Higgs al CERN", "atomo"],
+  [2019, "Prima fotografia di un buco nero", "buconero"],
+  [2020, "Pandemia di COVID-19", "provetta"],
+  [-1754, "Codice di Hammurabi in Babilonia", "tavoletta", 1],
+  [-221, "Unificazione della Cina e inizio della Grande Muraglia", "muro", 1],
+  [-146, "Roma distrugge Cartagine", "fiamma"],
+  [330, "Costantinopoli diventa la nuova capitale dell'Impero", "colonne"],
+  [452, "Attila invade l'Italia", "elmo"],
+  [622, "Egira: Maometto lascia la Mecca per Medina", "pergamena"],
+  [1077, "Umiliazione di Canossa: Enrico IV davanti al papa", "castello"],
+  [1176, "Battaglia di Legnano contro Federico Barbarossa", "elmo"],
+  [1226, "Morte di San Francesco d'Assisi", "stella"],
+  [1305, "Giotto affresca la Cappella degli Scrovegni a Padova", "pennello", 1],
+  [1353, "Boccaccio completa il Decameron", "libro", 1],
+  [1498, "Vasco da Gama raggiunge l'India via mare", "nave"],
+  [1519, "Morte di Leonardo da Vinci", "pennello"],
+  [1545, "Inizia il Concilio di Trento", "pergamena"],
+  [1571, "Battaglia di Lepanto", "nave"],
+  [1582, "Entra in vigore il calendario gregoriano", "pergamena"],
+  [1600, "Giordano Bruno viene arso sul rogo", "fiamma"],
+  [1616, "Morte di William Shakespeare", "libro"],
+  [1620, "I Padri Pellegrini sbarcano in America con il Mayflower", "nave"],
+  [1756, "Nascita di Wolfgang Amadeus Mozart", "nota"],
+  [1827, "Prima edizione dei Promessi sposi", "libro"],
+  [1859, "Seconda guerra d'indipendenza italiana", "bandiera"],
+  [1866, "Il Veneto entra a far parte dell'Italia", "bandiera"],
+  [1898, "Marie e Pierre Curie scoprono il radio", "atomo"],
+  [1946, "Le donne italiane votano per la prima volta", "pergamena"],
+  [1962, "Si apre il Concilio Vaticano II", "pergamena"],
+  [1967, "Primo trapianto di cuore", "provetta"],
+  [1968, "Assassinio di Martin Luther King", "bandiera"],
+  [1982, "L'Italia vince i Mondiali di calcio in Spagna", "pallone"],
+  [1992, "Trattato di Maastricht: nasce l'Unione Europea", "stella"],
+  [1994, "Nelson Mandela diventa presidente del Sudafrica", "bandiera"],
+  [2006, "L'Italia vince i Mondiali di calcio in Germania", "pallone"],
+  [2016, "Il Regno Unito vota per uscire dall'UE (Brexit)", "bandiera"]
+].sort((a, b) => a[0] - b[0]);
+
+const N = 12;   // avvenimenti da piazzare oltre a quello iniziale
+const $ = id => document.getElementById(id);
+let linea = [], coda = [], errori = 0, piazzati = 0, ultima = -1;
+
+function svg(nome) { return `<svg viewBox="0 0 64 64" width="100%" height="100%">${ICONE[nome] || ICONE.stella}</svg>`; }
+function annoTxt(e) {
+  const [a, , , c] = e;
+  const s = a < 0 ? `${-a} a.C.` : a < 1000 ? `${a} d.C.` : `${a}`;
+  return (c ? "circa " : "") + s;
+}
+
+function nuova() {
+  // pesca N+1 avvenimenti con anni tutti diversi
+  const anni = new Set(), m = [];
+  for (const e of EVENTI.slice().sort(() => Math.random() - .5)) {
+    if (!anni.has(e[0])) { anni.add(e[0]); m.push(e); }
+    if (m.length === N + 1) break;
+  }
+  linea = [m[0]]; coda = m.slice(1);
+  errori = 0; piazzati = 0; ultima = 0;
+  $("fine").classList.add("hidden"); $("pesca").classList.remove("hidden");
+  disegna();
+}
+
+function disegna() {
+  const box = $("linea"); box.innerHTML = "";
+  const finita = !coda.length;
+  linea.forEach((e, i) => {
+    box.appendChild(slot(i, finita));
+    const c = document.createElement("div");
+    c.className = "carta" + (i === ultima ? " nuova" : "");
+    c.innerHTML = `<div class="ico">${svg(e[2])}</div><div class="t"></div><div class="anno">${annoTxt(e)}</div>`;
+    c.querySelector(".t").textContent = e[1];
+    box.appendChild(c);
+  });
+  box.appendChild(slot(linea.length, finita));
+
+  if (finita) {
+    $("pesca").classList.add("hidden"); $("fine").classList.remove("hidden");
+    $("fineMsg").textContent = errori === 0 ? "Tutti piazzati senza errori!" : `Tutti piazzati con ${errori} ${errori === 1 ? "errore" : "errori"}.`;
+    $("stato").textContent = `${N} su ${N}`;
+  } else {
+    $("pIco").innerHTML = svg(coda[0][2]);
+    $("pTesto").textContent = coda[0][1];
+    $("stato").textContent = `Avvenimento ${piazzati + 1} di ${N} · errori: ${errori}`;
+  }
+}
+
+function slot(pos, off) {
+  const b = document.createElement("button");
+  b.className = "slot" + (off ? " off" : "");
+  b.textContent = "+";
+  b.setAttribute("aria-label", "Metti qui");
+  b.onclick = () => prova(pos, b);
+  return b;
+}
+
+function prova(pos, b) {
+  if (b.classList.contains("no") || !coda.length) return;
+  const e = coda[0], a = e[0];
+  const prima = pos > 0 ? linea[pos - 1][0] : -Infinity;
+  const dopo = pos < linea.length ? linea[pos][0] : Infinity;
+  if (a > prima && a < dopo) {
+    linea.splice(pos, 0, coda.shift());
+    ultima = pos; piazzati++;
+    disegna();
+  } else {
+    errori++;
+    b.classList.add("no"); b.textContent = "✗";
+    $("stato").textContent = `Avvenimento ${piazzati + 1} di ${N} · errori: ${errori}`;
+  }
+}
+
+$("nuova").onclick = nuova;
+nuova();
+</script>
+</body>
+</html>
