@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Indovina la bandiera</title>
+<style>
+  :root { --bg:#f4f6fa; --card:#fff; --ink:#1d2433; --muted:#6b7488; --accent:#2f5bea; --accent2:#1e3fb0; --ok:#1c8a4f; }
+  * { box-sizing: border-box; }
+  body { margin:0; font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; background:var(--bg); color:var(--ink); min-height:100vh; display:flex; align-items:center; justify-content:center; padding:16px; }
+  .box { background:var(--card); border-radius:18px; box-shadow:0 6px 28px rgba(20,30,60,.12); padding:28px; width:100%; max-width:680px; text-align:center; }
+  h1 { margin:0 0 6px; font-size:1.9rem; }
+  p.sub { margin:0 0 22px; color:var(--muted); }
+  .levels { display:grid; gap:12px; }
+  button { font:inherit; cursor:pointer; border:0; border-radius:12px; padding:14px 20px; font-weight:600; transition:transform .05s, background .15s; }
+  button:active { transform:scale(.98); }
+  .lvl { background:#eef2ff; color:var(--accent2); text-align:left; display:flex; justify-content:space-between; align-items:center; }
+  .lvl:hover { background:#dfe7ff; }
+  .lvl small { font-weight:400; color:var(--muted); }
+  .primary { background:var(--accent); color:#fff; }
+  .primary:hover { background:var(--accent2); }
+  .ghost { background:transparent; color:var(--muted); padding:8px 12px; }
+  .ghost:hover { color:var(--ink); }
+  .top { display:flex; justify-content:space-between; align-items:center; margin-bottom:14px; color:var(--muted); font-size:.95rem; }
+  .flagwrap { min-height:280px; display:flex; align-items:center; justify-content:center; margin:6px 0 18px; }
+  .flagwrap img { max-width:100%; max-height:300px; border:1px solid #d9deea; border-radius:6px; box-shadow:0 3px 14px rgba(0,0,0,.15); }
+  .answer { min-height:2.4rem; font-size:1.9rem; font-weight:700; color:var(--ok); margin-bottom:16px; }
+  .actions { display:flex; gap:10px; justify-content:center; flex-wrap:wrap; }
+  .actions button { min-width:200px; font-size:1.1rem; }
+  .end h2 { margin-top:0; }
+  .hint { color:var(--muted); font-size:.85rem; margin-top:14px; }
+  .hidden { display:none; }
+</style>
+</head>
+<body>
+<div class="box">
+
+  <div id="menu">
+    <h1>🚩 Indovina la bandiera</h1>
+    <p class="sub">Scegli il livello di difficoltà</p>
+    <div class="levels" id="levels"></div>
+  </div>
+
+  <div id="game" class="hidden">
+    <div class="top">
+      <button class="ghost" id="back">← Cambia livello</button>
+      <span id="lvlname"></span>
+      <span id="counter"></span>
+    </div>
+    <div class="flagwrap"><img id="flag" alt="Bandiera da indovinare"></div>
+    <div class="answer" id="answer"></div>
+    <div class="actions">
+      <button class="primary" id="main"></button>
+    </div>
+    <div class="hint">Scorciatoia: barra spaziatrice o Invio</div>
+  </div>
+
+  <div id="end" class="hidden end">
+    <h2>Livello completato! 🎉</h2>
+    <p class="sub" id="endmsg"></p>
+    <div class="actions">
+      <button class="primary" id="again">Ripeti il livello</button>
+      <button class="lvl" id="toMenu" style="justify-content:center">Scegli un altro livello</button>
+    </div>
+  </div>
+
+</div>
+
+<script>
+const LEVELS = [
+  { nome: "Livello 1 – Facili", desc: "I Paesi più noti", bandiere: [
+    ["it","Italia"],["fr","Francia"],["de","Germania"],["es","Spagna"],["gb","Regno Unito"],["us","Stati Uniti"],
+    ["br","Brasile"],["jp","Giappone"],["cn","Cina"],["ru","Russia"],["ch","Svizzera"],["pt","Portogallo"],
+    ["ca","Canada"],["mx","Messico"],["ar","Argentina"],["gr","Grecia"],["in","India"],["au","Australia"],
+    ["nl","Paesi Bassi"],["se","Svezia"]
+  ]},
+  { nome: "Livello 2 – Medi", desc: "Europa, Americhe e qualche Paese extraeuropeo", bandiere: [
+    ["at","Austria"],["be","Belgio"],["ie","Irlanda"],["pl","Polonia"],["tr","Turchia"],["eg","Egitto"],
+    ["za","Sudafrica"],["kr","Corea del Sud"],["no","Norvegia"],["dk","Danimarca"],["fi","Finlandia"],
+    ["ua","Ucraina"],["cu","Cuba"],["co","Colombia"],["cl","Cile"],["pe","Perù"],["ma","Marocco"],
+    ["sa","Arabia Saudita"],["il","Israele"],["th","Thailandia"],["hu","Ungheria"],["cz","Cechia"],
+    ["hr","Croazia"],["nz","Nuova Zelanda"],["ng","Nigeria"]
+  ]},
+  { nome: "Livello 3 – Difficili", desc: "Bandiere simili tra loro e Paesi meno noti", bandiere: [
+    ["ro","Romania"],["bg","Bulgaria"],["rs","Serbia"],["si","Slovenia"],["sk","Slovacchia"],["lt","Lituania"],
+    ["lv","Lettonia"],["ee","Estonia"],["is","Islanda"],["ve","Venezuela"],["uy","Uruguay"],["py","Paraguay"],
+    ["bo","Bolivia"],["ec","Ecuador"],["tn","Tunisia"],["dz","Algeria"],["ke","Kenya"],["et","Etiopia"],
+    ["gh","Ghana"],["pk","Pakistan"],["bd","Bangladesh"],["id","Indonesia"],["my","Malesia"],["ph","Filippine"],
+    ["vn","Vietnam"],["ir","Iran"],["iq","Iraq"],["sy","Siria"],["lb","Libano"],["jo","Giordania"],
+    ["kz","Kazakistan"],["al","Albania"],["mk","Macedonia del Nord"],["ba","Bosnia-Erzegovina"],
+    ["me","Montenegro"],["cy","Cipro"],["mt","Malta"],["lu","Lussemburgo"]
+  ]},
+  { nome: "Livello 4 – Esperti", desc: "Per veri appassionati", bandiere: [
+    ["ad","Andorra"],["mc","Monaco"],["sm","San Marino"],["li","Liechtenstein"],["va","Città del Vaticano"],
+    ["md","Moldavia"],["by","Bielorussia"],["ge","Georgia"],["am","Armenia"],["az","Azerbaigian"],
+    ["uz","Uzbekistan"],["tm","Turkmenistan"],["kg","Kirghizistan"],["tj","Tagikistan"],["af","Afghanistan"],
+    ["np","Nepal"],["bt","Bhutan"],["lk","Sri Lanka"],["mm","Myanmar"],["kh","Cambogia"],["la","Laos"],
+    ["mn","Mongolia"],["kp","Corea del Nord"],["tz","Tanzania"],["ug","Uganda"],["zm","Zambia"],
+    ["zw","Zimbabwe"],["mz","Mozambico"],["ao","Angola"],["na","Namibia"],["bw","Botswana"],["mg","Madagascar"],
+    ["sn","Senegal"],["ci","Costa d'Avorio"],["cm","Camerun"],["cd","Rep. Democratica del Congo"],
+    ["ly","Libia"],["sd","Sudan"],["ye","Yemen"],["om","Oman"],["qa","Qatar"],["ae","Emirati Arabi Uniti"],
+    ["kw","Kuwait"],["bh","Bahrein"],["pa","Panama"],["cr","Costa Rica"],["gt","Guatemala"],["hn","Honduras"],
+    ["ni","Nicaragua"],["sv","El Salvador"],["do","Rep. Dominicana"],["ht","Haiti"],["jm","Giamaica"],
+    ["tt","Trinidad e Tobago"],["fj","Figi"],["pg","Papua Nuova Guinea"],["ws","Samoa"],["to","Tonga"],
+    ["mv","Maldive"],["bn","Brunei"],["sg","Singapore"]
+  ]}
+];
+
+const $ = id => document.getElementById(id);
+let levelIdx = 0, deck = [], pos = 0, revealed = false;
+
+function shuffle(a) {
+  a = a.slice();
+  for (let i = a.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [a[i], a[j]] = [a[j], a[i]];
+  }
+  return a;
+}
+
+function show(which) {
+  ["menu","game","end"].forEach(id => $(id).classList.toggle("hidden", id !== which));
+}
+
+// Menu
+LEVELS.forEach((l, i) => {
+  const b = document.createElement("button");
+  b.className = "lvl";
+  b.innerHTML = `<span>${l.nome}<br><small>${l.desc}</small></span><small>${l.bandiere.length} bandiere</small>`;
+  b.onclick = () => start(i);
+  $("levels").appendChild(b);
+});
+
+function start(i) {
+  levelIdx = i;
+  deck = shuffle(LEVELS[i].bandiere);
+  pos = 0;
+  $("lvlname").textContent = LEVELS[i].nome;
+  show("game");
+  load();
+}
+
+function load() {
+  revealed = false;
+  const [code] = deck[pos];
+  $("flag").src = `https://flagcdn.com/w640/${code}.png`;
+  $("answer").textContent = "";
+  $("main").textContent = "Mostra soluzione";
+  $("counter").textContent = `${pos + 1} / ${deck.length}`;
+}
+
+function advance() {
+  if (!$("game").classList.contains("hidden")) {
+    if (!revealed) {
+      $("answer").textContent = deck[pos][1];
+      $("main").textContent = pos + 1 < deck.length ? "Prossima bandiera →" : "Fine del livello";
+      revealed = true;
+    } else if (pos + 1 < deck.length) {
+      pos++; load();
+    } else {
+      $("endmsg").textContent = `Hai visto tutte le ${deck.length} bandiere di "${LEVELS[levelIdx].nome}".`;
+      show("end");
+    }
+  }
+}
+
+$("main").onclick = advance;
+$("back").onclick = () => show("menu");
+$("again").onclick = () => start(levelIdx);
+$("toMenu").onclick = () => show("menu");
+document.addEventListener("keydown", e => {
+  if (e.code === "Space" || e.key === "Enter") {
+    if (!$("game").classList.contains("hidden")) { e.preventDefault(); advance(); }
+  }
+});
+</script>
+</body>
+</html>

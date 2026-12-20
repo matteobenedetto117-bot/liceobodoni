@@ -70,6 +70,15 @@ def hub(classi):
                  % (x['percorso'], x['pubblico'], x['titolo']) for x in sem]
         blocchi.append('<section class="materia"><h2>Seminari</h2>\n<div class="griglia">\n%s\n</div></section>'
                        % "\n".join(carte))
+    # giochi: pagine a sé, elencate in _dati/giochi.json
+    fg = os.path.join(RAD, '_dati', 'giochi.json')
+    if os.path.isfile(fg):
+        gio = json.load(open(fg, encoding='utf-8'))
+        carte = ['<a class="classe attiva" href="%s/index.html"><div class="anno">%s</div>'
+                 '<div class="nome">%s</div><span class="stato">gioco</span></a>'
+                 % (x['percorso'], x['pubblico'], x['titolo']) for x in gio]
+        blocchi.append('<section class="materia"><h2>Giochi per le ore buche</h2>\n<div class="griglia">\n%s\n</div></section>'
+                       % "\n".join(carte))
     return """<!DOCTYPE html>
 <html lang="it">
 <head>
