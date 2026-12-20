@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Catena bucata</title>
+<style>
+  :root { --bg:#f4f6fa; --card:#fff; --ink:#1d2433; --muted:#6b7488; --accent:#2f5bea; --accent2:#1e3fb0; --ok:#1c8a4f; --gap:#fff6d9; --gapline:#e8c65a; }
+  * { box-sizing:border-box; }
+  body { margin:0; font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif; background:var(--bg); color:var(--ink); min-height:100vh; padding:16px; display:flex; justify-content:center; align-items:flex-start; }
+  .wrap { display:flex; gap:18px; width:100%; max-width:860px; align-items:flex-start; }
+  .box { flex:1; background:var(--card); border-radius:18px; box-shadow:0 6px 28px rgba(20,30,60,.12); padding:22px 26px; }
+  h1 { margin:0 0 4px; font-size:1.6rem; text-align:center; }
+  p.sub { margin:0 0 16px; color:var(--muted); text-align:center; font-size:.95rem; }
+  ol { list-style:none; margin:0; padding:0; }
+  li { text-align:center; border-radius:10px; }
+  li.vis { font-size:1.6rem; font-weight:700; letter-spacing:.06em; text-transform:uppercase; padding:6px 0; }
+  li.gap { font-size:1.3rem; padding:6px 0; color:#b8bfcc; text-transform:uppercase; letter-spacing:.12em; }
+  li.gap.curr { background:var(--gap); outline:2px dashed var(--gapline); color:var(--ink); font-weight:700; }
+  li.gap.done { color:var(--ok); font-weight:700; }
+  .side { display:flex; flex-direction:column; gap:12px; width:210px; position:sticky; top:16px; }
+  button { font:inherit; font-weight:600; font-size:1.05rem; cursor:pointer; border:0; border-radius:12px; padding:16px 14px; transition:transform .05s, background .15s; }
+  button:active { transform:scale(.98); }
+  button:disabled { opacity:.4; cursor:default; }
+  .b-new { background:#eef2ff; color:var(--accent2); }
+  .b-new:hover { background:#dfe7ff; }
+  .b-let { background:#fff1cc; color:#7a5a00; }
+  .b-let:hover { background:#ffe7a3; }
+  .b-word { background:var(--accent); color:#fff; }
+  .b-word:hover { background:var(--accent2); }
+  .info { color:var(--muted); font-size:.85rem; text-align:center; }
+  .fine { text-align:center; color:var(--ok); font-weight:700; margin-top:14px; min-height:1.4em; }
+  @media (max-width:640px) {
+    .wrap { flex-direction:column-reverse; }
+    .side { width:100%; flex-direction:row; position:static; }
+    .side button { flex:1; padding:14px 6px; font-size:.95rem; }
+    .info { display:none; }
+    li.vis { font-size:1.3rem; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="box">
+    <h1>⛓️ Catena bucata</h1>
+    <p class="sub">Trova la parola che si lega sia a quella sopra sia a quella sotto</p>
+    <ol id="catena"></ol>
+    <div class="fine" id="fine"></div>
+  </div>
+  <div class="side">
+    <button class="b-new" id="nuova">🔄 Nuova catena</button>
+    <button class="b-let" id="lettera">🔤 Lettera</button>
+    <button class="b-word" id="parola">➡️ Mostra parola</button>
+    <div class="info" id="info"></div>
+  </div>
+</div>
+
+<script>
+// Ogni catena: 15 parole alternate, VISIBILE|nascosta|VISIBILE|... (8 visibili, 7 nascoste)
+const CATENE = [
+"Obiettivo|fuoco|Legno|bacchetta|Magia|nera|Pecora|lana|Gomitolo|gatto|Stivali|pioggia|Acida|panna|Cotta",
+"Mare|onda|Radio|sveglia|Mattina|caffè|Tazza|tè|Verde|prato|Fiori|vaso|Pandora|scatola|Nera",
+"Sole|occhiali|Vista|mare|Morto|punto|Croce|rossa|Cappuccetto|lupo|Solitario|carta|Credito|banca|Dati",
+"Pane|burro|Arachidi|elefante|Memoria|computer|Portatile|telefono|Fisso|posto|Auto|cintura|Sicurezza|uscita|Emergenza",
+"Neve|palla|Calcio|porta|Finestra|vetro|Bottiglia|tappo|Sughero|galleggiante|Pesca|frutta|Macedonia|Alessandro|Magno",
+"Libro|pagina|Bianca|notte|Stelle|strisce|Pedonali|semaforo|Rosso|pomodoro|Sugo|pasta|Frolla|crostata|Marmellata",
+"Montagne|russa|Insalata|mista|Frittura|pesce|Rosso|vino|Botte|piena|Luna|miele|Api|regina|Scacchi",
+"Treno|orario|Ufficio|impiegato|Banca|conto|Corrente|elettrica|Chitarra|corda|Salto|asta|Bandiera|bianca|Settimana",
+"Caffè|macchina|Tempo|libero|Battitore|baseball|Mazza|golf|Maglione|collo|Bottiglia|messaggio|Segreteria|telefonica|Cabina",
+"Cuore|leone|Re|corona|Spine|rosa|Petali|margherita|Pizza|forno|Pane|fame|Lupo|mare|Spiaggia",
+"Scuola|banco|Prova|esame|Maturità|diploma|Laurea|dottore|Medicina|sciroppo|Tosse|caramella|Menta|foglia|Fico",
+"Notte|pigiama|Party|festa|Compleanno|torta|Candela|cera|Orecchie|mercante|Venezia|carnevale|Maschera|ossigeno|Bombola",
+"Ghiaccio|pattini|Rotelle|sedia|Elettrica|centrale|Nucleare|famiglia|Reale|palazzo|Vecchio|mare|Conchiglia|perla|Collana",
+"Vento|aquilone|Volo|aereo|Carta|forbici|Sasso|fionda|Davide|Golia|Gigante|spalle|Zaino|campeggio|Tenda",
+"Dente|latte|Mucca|macchie|Leopardo|savana|Africa|continente|Europa|unione|Forza|braccio|Ferro|stiro|Camicia",
+"Pioggia|arcobaleno|Colori|pastelli|Matita|gomma|Ruota|fortuna|Biscotto|cioccolata|Calda|estate|Vacanze|valigia|Cartone",
+"Specchio|riflesso|Condizionato|aria|Fritta|uova|Pasqua|colomba|Pace|guerra|Mondiale|coppa|Gelato|cono|Ombra",
+"Atomo|bomba|Acqua|bicchiere|Mezzo|pieno|Benzina|distributore|Automatico|pilota|Formula|matematica|Esercizio|palestra|Pesi",
+"Sole|raggio|Luce|lampadina|Idea|genio|Lampada|Aladino|Tappeto|volante|Disco|musica|Classica|danza|Ventre",
+"Balena|Pinocchio|Naso|bugia|Gambe|calze|Befana|scopa|Carte|mazzo|Fiori|serra|Effetto|farfalla|Bruco",
+"Radice|quadrato|Magico|cappello|Cilindro|volume|Alto|tacchi|Scarpe|lacci|Nodo|marinaio|Pipa|fumo|Camino",
+"Massa|peso|Piuma|oca|Gioco|dado|Brodo|gallina|Uova|oro|Medaglia|rovescio|Tennis|racchetta|Neve",
+"Fiume|ponte|Levatoio|castello|Sabbia|clessidra|Tempo|supplementari|Partita|scacco|Matto|cappellaio|Alice|meraviglie|Sette",
+"Albero|foglie|Autunno|castagne|Fuoco|pompieri|Scala|Richter|Terremoto|vulcano|Isola|tesoro|Caccia|cane|Guardia",
+"Sale|zucchero|Canna|bambù|Panda|orso|Polare|stella|Natale|presepe|Bue|carro|Armato|cemento|Betoniera",
+"Gatto|topo|Biblioteca|tessera|Puzzle|pezzo|Torta|fetta|Biscottata|colazione|Letto|sogno|Cassetto|chiave|Inglese",
+"Pallone|rigore|Portiere|guanti|Forno|microonde|Popcorn|cinema|Biglietto|visita|Museo|quadro|Elettrico|campo|Magnetico",
+"Uva|passa|Parola|chiave|Volta|pila|Torcia|olimpica|Piscina|tuffo|Cuore|oro|Lingotto|Torino|Mole",
+"Cane|osso|Buco|ozono|Strato|atmosfera|Pressione|pentola|Coperchio|diavolo|Tasmania|Australia|Canguro|marsupio|Neonato",
+"Rete|farfalle|Stomaco|mal|Testa|coda|Paglia|cappello|Cowboy|cavallo|Dondolo|altalena|Parco|nazionale|Inno",
+"Cielo|azzurro|Principe|ranocchio|Bacio|buonanotte|Favola|Cenerentola|Scarpetta|cristallo|Sfera|raggio|Laser|spada|Samurai",
+"Arancia|agrumi|Limone|giallo|Canarino|cantare|Coro|chiesa|Campanile|campana|Vetro|sabbia|Deserto|cammello|Gobba",
+"Porta|campanello|Bicicletta|catena|Montaggio|video|Gioco|parole|Magiche|formula|Uno|asso|Manica|canale|Panama",
+"Pianoforte|tasti|Tastiera|lettere|Alfabeto|Morse|Codice|segreto|Agente|immobiliare|Casa|chiocciola|Email|posta|Francobollo",
+"Pesce|aprile|Scherzo|pagliaccio|Circo|trapezio|Area|servizio|Autostrada|corsia|Emergenza|ambulanza|Sirena|faro|Nebbia",
+"Mela|Newton|Gravità|zero|Virgola|punto|Cardinale|Nord|Polo|pinguino|Smoking|matrimonio|Anello|Saturno|Pianeta",
+"Carbone|fossile|Dinosauro|meteorite|Cratere|luna|Falce|fieno|Pagliaio|ago|Filo|seta|Baco|mela|Strudel",
+"Banana|scimmia|Liana|giungla|Legge|avvocato|Diavolo|inferno|Dante|commedia|Teatro|burattini|Fili|tessuto|Trama",
+"Telefono|numero|Romano|gladiatore|Arena|Verona|Giulietta|Romeo|Alfa|raggi|Gamma|colori|Acquerello|pennello|Barba",
+"Mattone|Lego|Costruzioni|gru|Origami|Giappone|Sushi|riso|Vercelli|Piemonte|Langhe|tartufo|Alba|gallo|Cresta",
+"Ombrello|manico|Scopa|strega|Zucca|semi|Girasole|olio|Gomito|alzare|Mano|guanto|Sfida|finale|Atto",
+"Coniglio|carota|Bastone|pastore|Tedesco|lingua|Madre|perla|Ostrica|guscio|Noce|cocco|Palma|tropico|Capricorno",
+"Dado|cubo|Rubik|rompicapo|Enigmistica|cruciverba|Definizione|alta|Marea|oceano|Pacifico|tranquillo|Sonno|pecore|Contare",
+"Spina|dorsale|Pinna|sub|Muta|serpente|Pelle|tamburo|Batteria|carica|Cavalleria|cavaliere|Armatura|metallo|Pesante",
+"Lettera|busta|Paga|conto|Ristorante|tavola|Periodica|funzione|Grafico|curva|Pericolosa|strada|Maestra|elementare|Watson",
+"Vespa|motorino|Casco|cantiere|Lavori|corso|Recupero|minuti|Contati|giorni|Merla|freddo|Cane|fiuto|Affari",
+"Fenice|cenere|Mercoledì|metà|Strada|vicolo|Cieco|pipistrello|Grotta|eco|Narciso|fiore|Occhiello|bottone|Automatico",
+"Lavagna|gesso|Polvere|talco|Minerale|acqua|Fonte|sorgente|Fiume|foce|Delta|variazione|Temperatura|termometro|Mercurio",
+"Fiocco|nastro|Adesivo|etichetta|Galateo|educazione|Fisica|laboratorio|Camice|chimico|Reazione|azione|Film|pellicola|Trasparente",
+"Calendario|anno|Bisestile|febbraio|Innamorati|promessi|Sposi|Manzoni|Como|lago|Cigni|anatroccolo|Brutto|voto|Pagella"
+].map(s => s.split("|"));
+
+const $ = id => document.getElementById(id);
+let mazzo = [], catena = [], buco = 0, lettere = 0;
+
+function mescola(a) {
+  a = a.slice();
+  for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; }
+  return a;
+}
+
+function nuova() {
+  if (!mazzo.length) mazzo = mescola(CATENE.map((_, i) => i));
+  catena = CATENE[mazzo.pop()];
+  buco = 0; lettere = 0;
+  disegna();
+}
+
+function disegna() {
+  const ol = $("catena");
+  ol.innerHTML = "";
+  catena.forEach((w, i) => {
+    const li = document.createElement("li");
+    if (i % 2 === 0) { li.className = "vis"; li.textContent = w; }
+    else {
+      const k = (i - 1) / 2;
+      li.className = "gap";
+      if (k < buco) { li.classList.add("done"); li.textContent = w; }
+      else if (k === buco) { li.classList.add("curr"); li.textContent = lettere ? w.slice(0, lettere) + "…" : "?"; }
+      else li.textContent = "·";
+    }
+    ol.appendChild(li);
+  });
+  const finita = buco >= 7;
+  $("lettera").disabled = finita;
+  $("parola").disabled = finita;
+  $("fine").textContent = finita ? "Catena completata! 🎉" : "";
+  $("info").textContent = finita ? "" : `Parola ${buco + 1} di 7`;
+}
+
+function svela() {
+  buco++; lettere = 0;
+  disegna();
+}
+
+$("nuova").onclick = nuova;
+$("parola").onclick = svela;
+$("lettera").onclick = () => {
+  const w = catena[2 * buco + 1];
+  lettere++;
+  if (lettere >= w.length) svela(); else disegna();
+};
+
+nuova();
+</script>
+</body>
+</html>
