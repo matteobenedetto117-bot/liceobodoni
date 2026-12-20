@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Greedy Pig</title>
+<style>
+  :root { --bg:#f4f6fa; --card:#fff; --ink:#1d2433; --muted:#6b7488; --accent:#2f5bea; --accent2:#1e3fb0; --ok:#1c8a4f; --bad:#d23b3b; --pink:#f59ab5; }
+  * { box-sizing:border-box; }
+  body { margin:0; font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif; background:var(--bg); color:var(--ink); min-height:100vh; padding:16px; }
+  .hidden { display:none !important; }
+  button { font:inherit; font-weight:600; cursor:pointer; border:0; border-radius:12px; padding:12px 18px; }
+  .primary { background:var(--accent); color:#fff; font-size:1.1rem; }
+  .primary:hover { background:var(--accent2); }
+  .primary:disabled { opacity:.4; cursor:default; }
+
+  /* Impostazioni */
+  #setup { max-width:560px; margin:0 auto; background:var(--card); border-radius:18px; box-shadow:0 6px 28px rgba(20,30,60,.12); padding:26px; }
+  #setup h1 { margin:0 0 4px; text-align:center; }
+  #setup p.sub { text-align:center; color:var(--muted); margin:0 0 18px; font-size:.95rem; }
+  .row { display:flex; gap:14px; margin-bottom:16px; }
+  .row label { flex:1; font-weight:600; font-size:.95rem; }
+  select, input { font:inherit; width:100%; margin-top:6px; padding:10px; border:1px solid #cfd5e3; border-radius:10px; }
+  #nomi { display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-bottom:18px; }
+  .diab { display:flex; align-items:center; gap:10px; background:#fdecec; color:#8a1f1f; border-radius:10px; padding:12px 14px; margin-bottom:14px; cursor:pointer; font-size:.95rem; }
+  .diab input { width:20px; height:20px; margin:0; flex:none; }
+  .regole { color:var(--muted); font-size:.88rem; line-height:1.45; background:#f7f8fc; border-radius:10px; padding:10px 14px; margin-bottom:18px; }
+
+  /* Partita */
+  #gioco { max-width:1100px; margin:0 auto; }
+  .barra { display:flex; justify-content:space-between; align-items:center; margin-bottom:12px; }
+  .barra h2 { margin:0; font-size:1.4rem; }
+  .barra .stato { color:var(--muted); font-size:1rem; }
+  .campo { display:flex; gap:20px; align-items:flex-start; }
+  .zona-dado { width:230px; display:flex; flex-direction:column; align-items:center; gap:14px; background:var(--card); border-radius:18px; box-shadow:0 6px 28px rgba(20,30,60,.10); padding:20px; position:sticky; top:16px; }
+  .dado { width:150px; height:150px; background:#fff; border:3px solid #1d2433; border-radius:24px; display:grid; grid-template:repeat(3,1fr)/repeat(3,1fr); padding:16px; cursor:pointer; box-shadow:0 8px 0 #1d2433; user-select:none; }
+  .dado.off { cursor:default; opacity:.5; }
+  .dado.gira { animation:gira .9s cubic-bezier(.3,.8,.4,1); }
+  @keyframes gira { 0%{transform:rotate(0) scale(1)} 30%{transform:rotate(240deg) scale(1.15) translateY(-20px)} 70%{transform:rotate(560deg) scale(.95)} 100%{transform:rotate(720deg) scale(1)} }
+  .dado.uno { border-color:var(--bad); box-shadow:0 8px 0 var(--bad); }
+  .pip { width:26px; height:26px; border-radius:50%; background:#1d2433; place-self:center; visibility:hidden; }
+  .pip.on { visibility:visible; }
+  .dado.uno .pip { background:var(--bad); }
+  .tocca { color:var(--muted); font-size:.9rem; text-align:center; }
+  .lanci { font-size:.9rem; color:var(--muted); }
+
+  .giocatori { flex:1; display:grid; grid-template-columns:repeat(auto-fill,minmax(200px,1fr)); gap:14px; }
+  .g { background:var(--card); border-radius:16px; padding:14px 16px; box-shadow:0 4px 18px rgba(20,30,60,.10); border:3px solid transparent; cursor:pointer; transition:transform .1s, border-color .2s, background .2s; position:relative; user-select:none; }
+  .g:active { transform:scale(.98); }
+  .g.piedi { border-color:var(--accent); }
+  .g.seduto { background:#eef7f1; border-color:#b7e0c6; }
+  .g.salvo { background:#eef7f1; }
+  .g .nome { padding-right:84px; font-weight:700; font-size:1.15rem; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+  .g .tot { font-size:2.4rem; font-weight:800; line-height:1.1; margin:4px 0; }
+  .g .round { font-size:1rem; font-weight:600; min-height:1.4em; }
+  .g.piedi .round { color:var(--accent2); }
+  .g.seduto .round { color:var(--ok); }
+  .g .badge { position:absolute; top:12px; right:12px; font-size:.8rem; font-weight:700; padding:3px 8px; border-radius:20px; background:#e5ebff; color:var(--accent2); }
+  .g.seduto .badge { background:#cdebd8; color:var(--ok); }
+  .g.azzera .badge { background:#fde2e2; color:var(--bad); }
+  .g.azzera .round { color:var(--bad); animation:trema .5s; }
+  @keyframes trema { 0%,100%{transform:translateX(0)} 20%{transform:translateX(-6px)} 40%{transform:translateX(6px)} 60%{transform:translateX(-4px)} 80%{transform:translateX(4px)} }
+  .pop { position:absolute; right:16px; bottom:12px; font-weight:800; color:var(--accent); font-size:1.4rem; animation:pop .9s forwards; pointer-events:none; }
+  @keyframes pop { 0%{opacity:0; transform:translateY(10px) scale(.6)} 25%{opacity:1; transform:translateY(0) scale(1.2)} 100%{opacity:0; transform:translateY(-24px) scale(1)} }
+
+  /* Maiale */
+  #maiale { position:fixed; inset:0; background:rgba(255,230,238,.92); display:flex; flex-direction:column; align-items:center; justify-content:center; z-index:10; cursor:pointer; }
+  #maiale svg { width:min(60vw,340px); animation:entra .7s cubic-bezier(.2,1.6,.4,1); }
+  #maiale h1 { font-size:clamp(2.5rem,9vw,5.5rem); margin:10px 0 0; color:#c2185b; letter-spacing:.04em; animation:entra .7s .15s both cubic-bezier(.2,1.6,.4,1); text-shadow:0 4px 0 #fff; }
+  #maiale p { color:#8a2f4f; font-weight:600; margin-top:6px; }
+  @keyframes entra { 0%{transform:scale(0) rotate(-25deg); opacity:0} 100%{transform:scale(1) rotate(0); opacity:1} }
+  #maiale .coda { transform-origin:12px 100px; animation:coda .4s infinite alternate; }
+  @keyframes coda { from{transform:rotate(-12deg)} to{transform:rotate(12deg)} }
+
+  /* Classifica */
+  #fine { max-width:560px; margin:0 auto; background:var(--card); border-radius:18px; box-shadow:0 6px 28px rgba(20,30,60,.12); padding:26px; text-align:center; }
+  #fine h1 { margin-top:0; }
+  #classifica { list-style:none; padding:0; margin:0 0 20px; text-align:left; }
+  #classifica li { display:flex; align-items:center; gap:12px; padding:12px 14px; border-radius:12px; margin-bottom:8px; background:#f7f8fc; font-size:1.15rem; opacity:0; animation:sale .5s forwards; }
+  #classifica li .pos { width:2.2em; font-weight:800; text-align:center; }
+  #classifica li .n { flex:1; font-weight:600; }
+  #classifica li .p { font-weight:800; }
+  #classifica li.primo { background:#fff4c7; font-size:1.35rem; }
+  @keyframes sale { from{opacity:0; transform:translateY(14px)} to{opacity:1; transform:none} }
+
+  @media (max-width:700px) {
+    .campo { flex-direction:column; align-items:stretch; }
+    .zona-dado { width:auto; position:static; flex-direction:row; justify-content:center; }
+    .dado { width:110px; height:110px; padding:12px; }
+    .pip { width:18px; height:18px; }
+    .giocatori { grid-template-columns:1fr 1fr; }
+    .g .tot { font-size:1.8rem; }
+  }
+</style>
+</head>
+<body>
+
+<!-- IMPOSTAZIONI -->
+<div id="setup">
+  <h1>🐷 Greedy Pig</h1>
+  <p class="sub">Quanto sei disposto a rischiare?</p>
+  <div class="row">
+    <label>Giocatori
+      <select id="nGioc"></select>
+    </label>
+    <label>Round
+      <select id="nRound"></select>
+    </label>
+  </div>
+  <div id="nomi"></div>
+  <label class="diab"><input type="checkbox" id="diabolica"> 😈 <b>Variante diabolica</b>: se esce 1, chi è in piedi perde anche il totale</label>
+  <div class="regole">
+    <b>Regole.</b> All'inizio di ogni round sono tutti in piedi. Si tocca il dado: chi è in piedi aggiunge il numero uscito ai punti del round.
+    Chi vuole incassare tocca la propria scheda e si siede: i punti del round finiscono nel totale e sono al sicuro.
+    Se esce <b>1</b>, chi è ancora in piedi perde tutti i punti del round (nella variante diabolica anche il totale, ma ci si può sedere già prima del primo lancio per metterlo al sicuro). Il round finisce quando esce 1 o quando sono tutti seduti.
+  </div>
+  <button class="primary" id="inizia" style="width:100%">Inizia la partita</button>
+</div>
+
+<!-- PARTITA -->
+<div id="gioco" class="hidden">
+  <div class="barra">
+    <h2 id="titRound"></h2>
+    <span class="stato" id="stato"></span>
+  </div>
+  <div class="campo">
+    <div class="zona-dado">
+      <div class="dado" id="dado"></div>
+      <div>
+        <div class="tocca" id="tocca">Tocca il dado per lanciare</div>
+        <div class="lanci" id="lanci"></div>
+        <button class="primary hidden" id="prossimo" style="margin-top:10px">Round successivo →</button>
+      </div>
+    </div>
+    <div class="giocatori" id="giocatori"></div>
+  </div>
+</div>
+
+<!-- MAIALE -->
+<div id="maiale" class="hidden">
+  <svg viewBox="0 0 240 200" aria-hidden="true">
+    <path class="coda" d="M12 100 q-14 -10 -4 -22 q10 -10 0 -22" fill="none" stroke="#e9789b" stroke-width="6" stroke-linecap="round" transform="translate(8,10)"/>
+    <ellipse cx="120" cy="120" rx="95" ry="72" fill="#f9b4c8" stroke="#e9789b" stroke-width="4"/>
+    <path d="M52 62 L40 14 L88 44 Z" fill="#f59ab5" stroke="#e9789b" stroke-width="4" stroke-linejoin="round"/>
+    <path d="M188 62 L200 14 L152 44 Z" fill="#f59ab5" stroke="#e9789b" stroke-width="4" stroke-linejoin="round"/>
+    <ellipse cx="86" cy="100" rx="11" ry="13" fill="#fff"/><circle cx="88" cy="103" r="6" fill="#1d2433"/>
+    <ellipse cx="154" cy="100" rx="11" ry="13" fill="#fff"/><circle cx="152" cy="103" r="6" fill="#1d2433"/>
+    <ellipse cx="120" cy="140" rx="40" ry="27" fill="#f59ab5" stroke="#e9789b" stroke-width="4"/>
+    <ellipse cx="106" cy="140" rx="7" ry="10" fill="#c2185b"/>
+    <ellipse cx="134" cy="140" rx="7" ry="10" fill="#c2185b"/>
+    <circle cx="62" cy="134" r="10" fill="#f78fae" opacity=".6"/><circle cx="178" cy="134" r="10" fill="#f78fae" opacity=".6"/>
+  </svg>
+  <h1>GREEDY PIG!</h1>
+  <p id="maialeTxt"></p>
+</div>
+
+<!-- CLASSIFICA -->
+<div id="fine" class="hidden">
+  <h1>🏆 Classifica finale</h1>
+  <ol id="classifica"></ol>
+  <button class="primary" id="rivincita">Nuova partita</button>
+</div>
+
+<script>
+const $ = id => document.getElementById(id);
+const FACCE = { 1:[4], 2:[0,8], 3:[0,4,8], 4:[0,2,6,8], 5:[0,2,4,6,8], 6:[0,2,3,5,6,8] };
+let diabolica = false;
+let G = [], roundN = 1, roundMax = 5, lanci = 0, attivo = false, occupato = false;
+
+// --- Impostazioni ---
+for (let i = 2; i <= 8; i++) $("nGioc").add(new Option(i, i));
+for (let i = 1; i <= 10; i++) $("nRound").add(new Option(i, i));
+$("nGioc").value = 4; $("nRound").value = 5;
+function campiNomi() {
+  const n = +$("nGioc").value, vecchi = [...document.querySelectorAll("#nomi input")].map(x => x.value);
+  $("nomi").innerHTML = "";
+  for (let i = 0; i < n; i++) {
+    const inp = document.createElement("input");
+    inp.placeholder = `Giocatore ${i + 1}`; inp.maxLength = 18; inp.value = vecchi[i] || "";
+    $("nomi").appendChild(inp);
+  }
+}
+$("nGioc").onchange = campiNomi; campiNomi();
+
+$("inizia").onclick = () => {
+  G = [...document.querySelectorAll("#nomi input")].map((x, i) => ({ nome: x.value.trim() || `Giocatore ${i + 1}`, tot: 0, round: 0, piedi: true }));
+  roundMax = +$("nRound").value; roundN = 1;
+  diabolica = $("diabolica").checked;
+  mostra("gioco"); iniziaRound();
+};
+
+function mostra(id) { ["setup", "gioco", "fine"].forEach(x => $(x).classList.toggle("hidden", x !== id)); }
+
+// --- Dado ---
+function faccia(v) {
+  $("dado").innerHTML = "";
+  for (let i = 0; i < 9; i++) { const p = document.createElement("div"); p.className = "pip" + (FACCE[v].includes(i) ? " on" : ""); $("dado").appendChild(p); }
+}
+faccia(6);
+
+$("dado").onclick = () => {
+  if (!attivo || occupato || !G.some(g => g.piedi)) return;
+  occupato = true;
+  const d = $("dado"); d.classList.remove("uno", "gira"); void d.offsetWidth; d.classList.add("gira");
+  const t = setInterval(() => faccia(1 + Math.floor(Math.random() * 6)), 80);
+  setTimeout(() => {
+    clearInterval(t);
+    const v = 1 + Math.floor(Math.random() * 6);
+    faccia(v); lanci++;
+    if (v === 1) { d.classList.add("uno"); maiale(); }
+    else {
+      G.forEach((g, i) => { if (g.piedi) { g.round += v; pop(i, "+" + v); } });
+      disegna(); occupato = false;
+    }
+  }, 900);
+};
+
+// --- Round ---
+function iniziaRound() {
+  G.forEach(g => { g.round = 0; g.piedi = true; });
+  lanci = 0; attivo = true; occupato = false;
+  $("dado").classList.remove("uno", "off"); faccia(6);
+  $("prossimo").classList.add("hidden"); $("tocca").classList.remove("hidden");
+  disegna();
+}
+
+function fineRound(msg) {
+  attivo = false;
+  $("dado").classList.add("off");
+  $("tocca").classList.add("hidden");
+  $("stato").textContent = msg;
+  $("prossimo").textContent = roundN < roundMax ? "Round successivo →" : "Classifica finale 🏆";
+  $("prossimo").classList.remove("hidden");
+  disegna();
+}
+
+$("prossimo").onclick = () => {
+  if (roundN < roundMax) { roundN++; iniziaRound(); } else classifica();
+};
+
+// Tocco sulla scheda: sedersi (e incassare) oppure rialzarsi se ci si è seduti per sbaglio prima del lancio successivo
+function tocca(i) {
+  const g = G[i];
+  if (!attivo || occupato) return;
+  if (g.piedi) {
+    if (g.round === 0 && !diabolica) return;
+    g.tot += g.round; g.piedi = false; g.sedutoAl = lanci;
+    if (!G.some(x => x.piedi)) { fineRound("Tutti seduti: round chiuso"); return; }
+  } else if (g.sedutoAl === lanci) {
+    g.tot -= g.round; g.piedi = true;
+  }
+  disegna();
+}
+
+function disegna() {
+  $("titRound").textContent = `Round ${roundN} di ${roundMax}` + (diabolica ? " · 😈 diabolica" : "");
+  if (attivo) {
+    const n = G.filter(g => g.piedi).length;
+    $("stato").textContent = `In piedi: ${n} su ${G.length}`;
+  }
+  $("lanci").textContent = lanci ? `Lanci in questo round: ${lanci}` : "";
+  const box = $("giocatori");
+  box.innerHTML = "";
+  G.forEach((g, i) => {
+    const c = document.createElement("div");
+    c.className = "g " + (g.perso ? "azzera" : g.piedi ? (attivo ? "piedi" : "") : "seduto");
+    c.id = "g" + i;
+    let r = "";
+    if (g.piedi && attivo) r = g.round ? `in gioco: ${g.round}` : "in gioco: 0";
+    else if (g.perso) r = diabolica ? "😈 perso tutto" : "🐷 punti persi";
+    else if (!g.piedi) r = `incassati: +${g.round}`;
+    c.innerHTML = `<span class="badge">${g.perso ? "beccato!" : g.piedi ? (attivo ? "in piedi" : "—") : "seduto"}</span>
+      <div class="nome"></div><div class="tot">${g.tot}</div><div class="round">${r}</div>`;
+    c.querySelector(".nome").textContent = g.nome;
+    c.onclick = () => tocca(i);
+    box.appendChild(c);
+  });
+}
+
+function pop(i, txt) {
+  requestAnimationFrame(() => {
+    const c = $("g" + i); if (!c) return;
+    const s = document.createElement("span"); s.className = "pop"; s.textContent = txt; c.appendChild(s);
+  });
+}
+
+// --- Maiale: azzera visivamente i punti di chi è in piedi ---
+function maiale() {
+  $("maialeTxt").textContent = diabolica ? "È uscito 1: chi era in piedi perde TUTTO 😈" : "È uscito 1: chi era in piedi perde i punti del round";
+  $("maiale").classList.remove("hidden");
+  const chiudi = () => {
+    if ($("maiale").classList.contains("hidden")) return;
+    $("maiale").classList.add("hidden");
+    clearTimeout(tm);
+    azzera();
+  };
+  const tm = setTimeout(chiudi, 2200);
+  $("maiale").onclick = chiudi;
+}
+
+function azzera() {
+  const colpiti = G.map((g, i) => (g.piedi && (g.round > 0 || (diabolica && g.tot > 0)) ? i : -1)).filter(i => i >= 0);
+  if (!colpiti.length) { G.forEach(g => { if (g.piedi) { g.piedi = false; g.round = 0; g.perso = true; } }); occupato = false; fineRound("È uscito 1!"); G.forEach(g => delete g.perso); return; }
+  colpiti.forEach(i => $("g" + i).classList.add("azzera"));
+  const start = colpiti.map(i => G[i].round), startTot = colpiti.map(i => G[i].tot), passi = 20;
+  let k = 0;
+  const t = setInterval(() => {
+    k++;
+    colpiti.forEach((i, j) => {
+      const v = Math.round(start[j] * (1 - k / passi));
+      const el = $("g" + i).querySelector(".round");
+      el.textContent = `in gioco: ${v}`;
+      if (diabolica) $("g" + i).querySelector(".tot").textContent = Math.round(startTot[j] * (1 - k / passi));
+    });
+    if (k >= passi) {
+      clearInterval(t);
+      G.forEach(g => { if (g.piedi) { g.round = 0; g.piedi = false; g.perso = true; if (diabolica) g.tot = 0; } });
+      occupato = false;
+      fineRound(diabolica ? "È uscito 1! Chi era in piedi ha perso tutto 😈" : "È uscito 1! Chi era in piedi ha perso i punti del round");
+      G.forEach(g => delete g.perso);
+    }
+  }, 45);
+}
+
+// --- Classifica ---
+function classifica() {
+  mostra("fine");
+  const ord = G.map(g => ({ nome: g.nome, tot: g.tot })).sort((a, b) => b.tot - a.tot);
+  const ol = $("classifica"); ol.innerHTML = "";
+  let pos = 0, prec = null;
+  ord.forEach((g, i) => {
+    if (g.tot !== prec) { pos = i + 1; prec = g.tot; }
+    const li = document.createElement("li");
+    if (pos === 1) li.className = "primo";
+    li.style.animationDelay = (ord.length - i) * 0.35 + "s";
+    const med = pos === 1 ? "🥇" : pos === 2 ? "🥈" : pos === 3 ? "🥉" : pos + "°";
+    li.innerHTML = `<span class="pos">${med}</span><span class="n"></span><span class="p">${g.tot}</span>`;
+    li.querySelector(".n").textContent = g.nome;
+    ol.appendChild(li);
+  });
+}
+
+$("rivincita").onclick = () => mostra("setup");
+</script>
+</body>
+</html>
