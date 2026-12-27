@@ -69,16 +69,18 @@ h1{position:relative;top:.5rem}
 <h2>Mutua induzione</h2>
 
 <ul>
-<li>corrente $i$ nella bobina 1 in diminuzione → diminuisce $\vec B$;</li>
+<li>corrente $i$ nella bobina 1 in aumento → aumenta $\vec B$;</li>
 <li>bobina 2 vicina, elettricamente separata → flusso concatenato variabile;</li>
-<li>legge di Faraday-Neumann-Lenz → corrente indotta $i_{ind}$ nella bobina 2, con $\vec B_{ind}$ concorde con $\vec B$ (opposto alla diminuzione del flusso).</li>
+<li>legge di Faraday-Neumann-Lenz → corrente indotta $i_{ind}$ nella bobina 2, con $\vec B_{ind}$ opposto a $\vec B$ (si oppone all'aumento del flusso).</li>
 </ul>
 
 <div class="fig">
-<svg id="fig-mutua" viewBox="0 0 420 220" xmlns="http://www.w3.org/2000/svg" style="width:100%;max-width:420px" role="img" aria-label="Due bobine affiancate: la corrente nella prima diminuisce e nella seconda compare una corrente indotta con il suo campo, concorde con quello della prima"></svg>
+<svg id="fig-mutua" viewBox="0 0 420 220" xmlns="http://www.w3.org/2000/svg" style="width:100%;max-width:420px" role="img" aria-label="Due bobine affiancate: la corrente nella prima aumenta e nella seconda compare una corrente indotta con il suo campo, opposto a quello della prima"></svg>
 <div class="cursore"><button type="button" class="btn-anim" id="b-mutua" aria-label="Avvia">&#9654;</button><output id="o-mutua"></output></div>
-<p class="did">Corrente $i$ in diminuzione: $\vec B_{ind}$ concorde con $\vec B$</p>
+<p class="did">Corrente $i$ in aumento: $\vec B_{ind}$ opposto a $\vec B$</p>
 </div>
+
+<p>Se $i$ diminuisce, $i_{ind}$ e $\vec B_{ind}$ cambiano verso.</p>
 
 <h2>Autoinduzione</h2>
 
@@ -89,8 +91,8 @@ h1{position:relative;top:.5rem}
 </ul>
 
 <div class="fig">
-<svg id="fig-auto" viewBox="0 0 420 190" xmlns="http://www.w3.org/2000/svg" style="width:100%;max-width:420px" role="img" aria-label="Una bobina con corrente in diminuzione: il campo indotto nelle spire ha lo stesso verso del campo della bobina"></svg>
-<p class="did">Corrente $i$ in diminuzione: $\vec B_{ind}$ concorde con $\vec B$</p>
+<svg id="fig-auto" viewBox="0 0 420 190" xmlns="http://www.w3.org/2000/svg" style="width:100%;max-width:420px" role="img" aria-label="Una bobina con corrente in aumento: il campo indotto nelle spire ha verso opposto al campo della bobina"></svg>
+<p class="did">Corrente $i$ in aumento: $\vec B_{ind}$ opposto a $\vec B$</p>
 </div>
 
 <h2>Chiusura di un circuito con una bobina</h2>
@@ -99,7 +101,8 @@ h1{position:relative;top:.5rem}
 <ul>
 <li>interruttore aperto → corrente e flusso nulli, nessuna fem indotta;</li>
 <li>interruttore chiuso → corrente e flusso crescono da zero → fem autoindotta opposta all'aumento;</li>
-<li>corrente crescente, prima rapidamente poi sempre più lentamente, fino al valore finale.</li>
+<li>fase iniziale → la corrente indotta limita la crescita di quella principale;</li>
+<li>dopo un certo tempo → corrente costante, nessuna corrente indotta.</li>
 </ul>
 
 <div class="fig">
@@ -178,21 +181,21 @@ h1{position:relative;top:.5rem}
     T(S,304,196,'(non collegata alla 1)',{'text-anchor':'middle','font-size':11,fill:'var(--grigio)'});
     var g=el(S,'g',{}), msg=T(S,210,24,'la corrente indotta c’è solo mentre il flusso varia',{'text-anchor':'middle','font-size':12,fill:'var(--inchiostro)',opacity:0});
     var DUR=4;
-    function I(t){return t<0.5?1:t<3?1-0.8*(t-0.5)/2.5:0.2;}
+    function I(t){return t<0.5?0.35:t<3?0.35+0.65*(t-0.5)/2.5:1;}
     function dis(t){
-      vuota(g); var tt=Math.max(t,0), i=t<0?1:I(tt), varia=t>=0.5&&t<3;
+      vuota(g); var tt=Math.max(t,0), i=t<0?0.35:I(tt), varia=t>=0.5&&t<3;
       freccia(g,22,74,22,112,'var(--verde)',2.2,7);
       T(g,12,68,'i',{'font-size':14,'font-style':'italic',fill:'var(--verde)'});
       freccia(g,136,92,136+110*i,92,'var(--blu)',2.4,8);
       T(g,140+110*i,96,'B',{'font-size':14,'font-style':'italic','font-weight':700,fill:'var(--blu)'});
       if(varia){
         el(g,'path',{d:'M286,70 A22,16 0 0 1 320,70',fill:'none',stroke:'var(--verde)','stroke-width':2});
-        punta(g,320,70,0.5,1,'var(--verde)',6);
+        punta(g,286,70,-0.5,1,'var(--verde)',6);
         sub(g,303,52,'i','ind','var(--verde)',14,'middle');
-        freccia(g,356,92,410,92,'var(--blu)',2.4,8);
+        freccia(g,410,92,356,92,'var(--blu)',2.4,8);
         sub(g,366,82,'B','ind','var(--blu)',14);
       }
-      o.innerHTML=t<0?'corrente costante: nessuna corrente indotta':varia?'i in diminuzione: <span class="ok">corrente indotta nella bobina 2</span>':(t<0.5?'corrente costante':'corrente di nuovo costante: nessuna corrente indotta');
+      o.innerHTML=t<0?'corrente costante: nessuna corrente indotta':varia?'i in aumento: <span class="ok">corrente indotta nella bobina 2</span>':(t<0.5?'corrente costante':'corrente di nuovo costante: nessuna corrente indotta');
       if(t<0)msg.setAttribute('opacity',0);
     }
     animatore(b,DUR,dis,function(){dissolvi(msg);});
@@ -204,13 +207,13 @@ h1{position:relative;top:.5rem}
     bobina(S,80,110,6,22);
     freccia(S,40,62,40,104,'var(--verde)',2.2,7);
     T(S,30,56,'i',{'font-size':14,'font-style':'italic',fill:'var(--verde)'});
-    T(S,40,160,'(in diminuzione)',{'text-anchor':'middle','font-size':11,fill:'var(--verde)'});
+    T(S,40,124,'(in aumento)',{'text-anchor':'middle','font-size':11,fill:'var(--verde)'});
     freccia(S,90,96,350,96,'var(--blu)',2.4,8);
     T(S,356,100,'B',{'font-size':14,'font-style':'italic','font-weight':700,fill:'var(--blu)'});
-    freccia(S,150,74,290,74,'var(--blu)',1.6,7);
-    el(S,'line',{x1:150,y1:74,x2:283,y2:74,stroke:'#fff','stroke-width':1.6,'stroke-dasharray':'2 5'});
+    freccia(S,290,74,150,74,'var(--blu)',1.6,7);
+    el(S,'line',{x1:290,y1:74,x2:157,y2:74,stroke:'#fff','stroke-width':1.6,'stroke-dasharray':'2 5'});
     sub(S,296,70,'B','ind','var(--blu)',14);
-    T(S,212,170,'il campo indotto ha lo stesso verso di B',{'text-anchor':'middle','font-size':12,fill:'var(--grigio)'});
+    T(S,235,180,'il campo indotto è opposto a B e ne frena l’aumento',{'text-anchor':'middle','font-size':12,fill:'var(--grigio)'});
   })();
 
   /* ---------- Figura 3: chiusura del circuito ---------- */

@@ -1,5 +1,22 @@
 # Registro — Fisica quinta
 
+
+## Rinnovo del 27/12/2026 — appunti 5S 2026/27
+Ordine già coincidente con quello svolto in classe: nessuna rinumerazione. Le unità 07, 13, 20 e 22 erano già
+uguali agli appunti e non sono cambiate. Gli argomenti non svolti restano.
+- Unità 10: spira quadrata (M = F·d), più spire, spira che ruota; esempio invariato.
+- Unità 11: prima il prodotto scalare e la legge, poi la circonferenza come verifica.
+- Unità 12 e 14: passaggi come nella traccia (F₂₁ e F₁₂; quattro lati numerati).
+- Unità 15 e 16: B_TOT = B₀ + B_M; origine del campo terrestre in elenco.
+- Unità 17: passo indicato con Δx. Unità 18: conteggio per n passaggi (10) invece che per cicli (5), stesso risultato.
+- Unità 19: chiusura e apertura dell'interruttore. Unità 21: esempio con A = 1,6 m² e θ = 38° al posto di 0,850 → 0,110 Wb.
+- Unità 24: fem ricavata con la derivata del flusso; corrente e corrente massima. Unità 26: corrente in aumento (testo e figure).
+- Unità 27: aggiunto l'esempio della traccia.
+- Rettifiche: nichel 354 °C (627 K), era 347 anche sul sito; segni delle piastre nel selettore (+ in basso con E verso l'alto);
+  Δl tangenti al percorso; somma algebrica delle correnti; Biot-Savart; aurora: luce emessa dagli atomi urtati; ΔΦ = 0,025 Wb
+  senza arrotondamenti intermedi; segno meno in ε = −ΔΦ/Δt (BAω sin ωt non è un modulo); la corrente autoindotta si oppone
+  alla variazione della corrente, non alla corrente.
+
 ## Unità 01 — Magneti, poli e assenza di monopoli
 - Parole: 436 su 3 pagine di traccia
 - Rettifica (revisione concettuale): l'ago libero si allinea solo approssimativamente lungo nord–sud geografico; specificato che il polo nord è l'estremità rivolta al Nord geografico; aggiunto nel testo che vicino al Polo Nord geografico c'è un polo sud magnetico; i monopoli "non sono mai stati osservati" e la fisica classica ne assume l'assenza (prima: "non esistono"); la magnetizzazione avviene per contatto o strofinio.
