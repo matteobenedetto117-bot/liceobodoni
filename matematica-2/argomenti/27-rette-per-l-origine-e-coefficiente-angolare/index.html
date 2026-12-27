@@ -51,7 +51,7 @@ h1{position:relative;top:.5rem}
 
 <header class="testata">
   <nav class="briciole"><a href="../../index.html">&larr; Matematica seconda</a></nav>
-  <p class="occhiello">Piano cartesiano e retta &middot; Unità 25</p>
+  <p class="occhiello">Piano cartesiano e retta &middot; Unità 26</p>
   <h1>Rette per l'origine e coefficiente angolare</h1>
 </header>
 
@@ -81,6 +81,20 @@ h1{position:relative;top:.5rem}
 <p class="did">Triangolo: $x$ aumenta di $1$, $y$ varia di $m$</p>
 </div>
 
+<h2>Disegnare la retta dal coefficiente angolare</h2>
+
+<p>Si scrive $m$ come frazione e, partendo dall'origine, ci si sposta:</p>
+<ul>
+<li>a destra di tante unità quante ne indica il denominatore;</li>
+<li>in alto ($m&gt;0$) o in basso ($m&lt;0$) di tante unità quante ne indica il numeratore.</li>
+</ul>
+<p>Per esempio $y=\frac12x$, $y=3x=\frac31x$, $y=-\frac32x$:</p>
+
+<div class="fig">
+<svg id="g-dis" viewBox="0 0 340 300" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Tre rette per l'origine disegnate a partire dal coefficiente angolare" style="width:100%;max-width:420px"></svg>
+<p class="did">La retta passa per l'origine e per il punto raggiunto</p>
+</div>
+
 <h2>Casi particolari</h2>
 
 <ul>
@@ -99,7 +113,7 @@ h1{position:relative;top:.5rem}
 </div>
 
 <nav class="nav-unita"><a class="precedente" href="../02-proporzionalita-diretta-e-funzioni-lineari/index.html"><span class="dir">&larr; Precedente</span><span class="tit">Le funzioni lineari</span></a><a class="successiva" href="../28-equazione-generale-della-retta-forma-esplicita-e-implicita/index.html"><span class="dir">Successiva &rarr;</span><span class="tit">Equazione generale della retta: forma esplicita e implicita</span></a></nav>
-<footer><p>Matematica seconda &middot; Piano cartesiano e retta &middot; Unità 25</p></footer>
+<footer><p>Matematica seconda &middot; Piano cartesiano e retta &middot; Unità 26</p></footer>
 
 </div>
 <script>
@@ -189,6 +203,25 @@ var M={l:20,r:20,t:20,b:20}, XR=[-3.6,3.6], YR=[-3.1,3.1];
     v.innerHTML='m = '+n(m)+' &nbsp; '+eq(m)+' &nbsp; <span class="ok">'+stato+'</span>';
   }
   cur.addEventListener('input',function(){dis();riallinea();}); dis();
+})();
+
+/* ---------- disegno dal coefficiente angolare ---------- */
+(function(){
+  var svg=document.getElementById('g-dis'); if(!svg)return;
+  var P=new Piano(svg,[-4,4],[-3.5,3.5],M); P.assi([-3,-2,-1,1,2,3],[-3,-2,-1,1,2,3]);
+  var X=P.X,Y=P.Y;
+  function fr(x1,y1,x2,y2,c){
+    var a=Math.atan2(y2-y1,x2-x1),k=6,g=P.add(el('g',{stroke:c,'stroke-width':2.4,fill:'none'}));
+    g.appendChild(el('path',{d:'M'+x1+','+y1+'L'+x2+','+y2+'M'+(x2-k*Math.cos(a-.5))+','+(y2-k*Math.sin(a-.5))+'L'+x2+','+y2+'L'+(x2-k*Math.cos(a+.5))+','+(y2-k*Math.sin(a+.5))}));
+  }
+  [[1,2,'var(--blu)',0,'y = ½ x',3.0,1.95,'middle'],[3,1,'var(--verde)',-5,'y = 3x',1.2,3.1,'start'],[-3,2,'var(--rosso)',5,'y = −³⁄₂ x',2.2,-2.6,'start']].forEach(function(r){
+    var c=r[2], y0=Y(0)+r[3];
+    P.retta(r[0]/r[1],{stroke:c,'stroke-width':1.6},'sotto');
+    fr(X(0),y0,X(r[1]),y0,c);
+    fr(X(r[1]),y0,X(r[1]),Y(r[0])+(r[0]>0?5:-5),c);
+    P.add(el('circle',{cx:X(r[1]),cy:Y(r[0]),r:4,fill:c}));
+    P.add(txt(X(r[5]),Y(r[6]),r[4],{fill:c,'font-size':13,'text-anchor':r[7]}),'testo');
+  });
 })();
 
 /* ---------- casi particolari ---------- */

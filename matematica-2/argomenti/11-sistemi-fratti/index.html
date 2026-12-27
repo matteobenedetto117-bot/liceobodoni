@@ -42,29 +42,20 @@ h1{position:relative;top:.5rem}
 .foglio>.eq{background:var(--blu-chiaro);border-radius:10px;padding:calc(var(--r)*.5) 22px;font-size:1.1rem}
 .def .eq,.nota .eq{text-align:center;margin:0}
 .def .eq+p,.nota .eq+p{padding-top:calc(var(--r)*.5)}
-/* esercizi svolti con i passaggi a comparsa */
-.barra-ris{display:flex;justify-content:center;margin-top:var(--r)}
-.btn-tutti{font-family:var(--sans);font-size:.85rem;color:#fff;background:var(--blu);border:0;
-  border-radius:8px;padding:8px 18px;cursor:pointer}
-.btn-tutti:hover{background:#163a5b}
-.btn-passo,.btn-reset{font-family:var(--sans);font-size:.78rem;color:var(--blu);background:#fff;
-  border:1px solid var(--blu);border-radius:8px;padding:4px 12px;cursor:pointer;white-space:nowrap}
-.btn-passo:hover,.btn-reset:hover{background:var(--blu-chiaro)}
-.btn-passo:disabled{opacity:.45;cursor:default}
-.btn-reset{width:2.4rem;padding:4px 0;font-size:.95rem;line-height:1}
-.btn-tutti:focus-visible,.btn-passo:focus-visible,.btn-reset:focus-visible{outline:3px solid var(--rosso);outline-offset:2px}
+/* esempi svolti */
 .es{margin-top:var(--r)}
 .es .quesito{background:var(--blu-chiaro);border-radius:10px;padding:calc(var(--r)*.5) 22px;
   font-size:1.1rem;text-align:center;margin:0}
 .es .passo{display:block}
-.es .passo[hidden]{display:none}
 .es .spieg{font-family:var(--sans);font-size:.85rem;color:var(--grigio);text-align:center;
   margin-top:calc(var(--r)*.5);line-height:var(--r)}
 .es .passo .eq{background:#fff;border:1px solid var(--riga);border-radius:10px;
   padding:calc(var(--r)*.25) 20px;font-size:1.05rem;text-align:center;margin:0}
 .es .passo.condizioni .eq{background:#fdf1f0;border-color:#efd6d3}
 .es .passo.finale .eq{background:#eaf1ea;border-color:#cfe0cf}
-.comandi{display:flex;justify-content:center;gap:10px;margin-top:calc(var(--r)*.5)}
+@media(max-width:700px){.foglio>*,.es>*,.def>*{max-width:100%;min-width:0}
+.foglio .eq{overflow-x:auto;overflow-y:hidden;padding-left:10px;padding-right:10px}
+.foglio li mjx-container,.foglio>p:not(.eq) mjx-container,.def p:not(.eq) mjx-container,.nota mjx-container{max-width:100%;overflow-x:auto;overflow-y:hidden;display:inline-block}}
 </style>
 </head>
 <body>
@@ -76,83 +67,61 @@ h1{position:relative;top:.5rem}
   <h1>Sistemi fratti</h1>
 </header>
 
-<p>Questa unità tratta i sistemi in cui le incognite compaiono anche al denominatore.
-Poiché un denominatore non può valere zero, alcuni valori delle incognite sono vietati.</p>
-
 <div class="def">
 <span class="et">Definizione &middot; sistema fratto</span>
 <p>Un sistema si dice fratto quando almeno una delle sue equazioni contiene un'incognita al denominatore.</p>
 </div>
 
-<h2>Il metodo</h2>
-
 <div class="def">
 <span class="et">Metodo</span>
 <ol>
-<li>Si pongono le <strong>condizioni di esistenza</strong> (CE): ogni denominatore deve essere diverso da zero.</li>
-<li>Si eliminano i denominatori e si risolve il sistema per sostituzione o per riduzione.</li>
-<li>Si confronta la soluzione con le condizioni di esistenza: è accettabile solo se le rispetta.</li>
+<li>si pongono le <strong>condizioni di esistenza</strong> (CE): denominatori diversi da zero;</li>
+<li>si riducono le equazioni a equazioni intere, con il denominatore comune;</li>
+<li>si risolve il sistema intero con uno dei metodi noti;</li>
+<li>si controlla che le soluzioni rispettino le CE.</li>
 </ol>
 </div>
 
 <div class="nota">
 <span class="et">Attenzione</span>
-<p>Se la soluzione trovata annulla un denominatore, non è accettabile, perché nelle equazioni di partenza non è nemmeno calcolabile.
-Se non ci sono altre soluzioni, il sistema è impossibile.</p>
+<p>Una soluzione che non rispetta anche una sola CE non è accettabile; se era l'unica, il sistema è impossibile.</p>
 </div>
 
 <h2>Esempio</h2>
 
-<div class="barra-ris">
-<button type="button" class="btn-tutti" id="b-tutti">Mostra tutti i passaggi</button>
-</div>
-
 <div class="es">
 <p class="eq quesito">$$\begin{cases}\dfrac{3x-y}{5x+5y}=1\\[8pt]\dfrac{3}{y-1}=8+\dfrac{x}{1-y}\end{cases}$$</p>
-<div class="passo condizioni" hidden>
-<p class="spieg">Si scompone il primo denominatore, $5x+5y=5(x+y)$; i denominatori $y-1$ e $1-y$ si annullano insieme.</p>
-<p class="eq">$$\ce{x+y\neq0} \qquad \ce{y\neq1}$$</p>
+<div class="passo condizioni">
+<p class="spieg">1. Condizioni di esistenza ($y-1$ e $1-y$ danno la stessa):</p>
+<p class="eq">$$5x+5y\neq0\ \Rightarrow\ \ce{x\neq-y}\qquad\quad y-1\neq0\ \Rightarrow\ \ce{y\neq1}$$</p>
 </div>
-<div class="passo" hidden>
-<p class="spieg">Nella seconda equazione si usa $1-y=-(y-1)$, quindi la frazione cambia segno.</p>
-<p class="eq">$$\frac{3}{y-1}=8-\frac{x}{y-1} \;\Rightarrow\; \frac{3+x}{y-1}=8$$</p>
+<div class="passo">
+<p class="spieg">2. Tutto al primo membro, con $1-y=-(y-1)$:</p>
+<p class="eq">$$\begin{cases}\dfrac{3x-y}{5x+5y}-\dfrac{5x+5y}{5x+5y}=0\\[10pt]\dfrac{3}{y-1}-8+\dfrac{x}{y-1}=0\end{cases}$$</p>
 </div>
-<div class="passo" hidden>
-<p class="spieg">Si moltiplicano le due equazioni per i denominatori, che sono diversi da zero.</p>
-<p class="eq">$$\begin{cases}3x-y=5(x+y)\\3+x=8(y-1)\end{cases}$$</p>
+<div class="passo">
+<p class="spieg">Denominatore comune in ciascuna equazione:</p>
+<p class="eq">$$\begin{cases}\dfrac{3x-y-5x-5y}{5x+5y}=0\\[10pt]\dfrac{3-8(y-1)+x}{y-1}=0\end{cases}$$</p>
 </div>
-<div class="passo" hidden>
-<p class="spieg">Si portano le equazioni in forma normale e si divide la prima per $-2$.</p>
-<p class="eq">$$\begin{cases}-2x-6y=0\\x-8y=-11\end{cases} \;\Rightarrow\;
-\begin{cases}x+3y=0\\x-8y=-11\end{cases}$$</p>
+<div class="passo">
+<p class="spieg">Con le CE i denominatori si possono eliminare:</p>
+<p class="eq">$$\begin{cases}-2x-6y=0\\3-8y+8+x=0\end{cases}\ \Rightarrow\ \begin{cases}x+3y=0\\x-8y=-11\end{cases}$$</p>
 </div>
-<div class="passo" hidden>
-<p class="spieg">Dalla prima equazione si ricava $x=-3y$ e si sostituisce nella seconda.</p>
-<p class="eq">$$-3y-8y=-11 \;\Rightarrow\; -11y=-11 \;\Rightarrow\; y=1$$</p>
+<div class="passo">
+<p class="spieg">3. Sostituzione, con $x=-3y$:</p>
+<p class="eq">$$-3y-8y=-11\ \Rightarrow\ y=1\qquad\quad x=-3$$</p>
 </div>
-<div class="passo" hidden>
-<p class="spieg">Dalla prima equazione si ricava il valore di $x$.</p>
-<p class="eq">$$x=-3\cdot 1=-3$$</p>
+<div class="passo condizioni">
+<p class="spieg">4. Controllo:</p>
+<p class="eq">$$x\neq-y:\ {-3}\neq{-1}\ \text{ rispettata}\qquad\quad \ce{y\neq1}:\ y=1\ \text{ non rispettata}$$</p>
 </div>
-<div class="passo condizioni" hidden>
-<p class="spieg">Si confronta la soluzione con le condizioni di esistenza: $y=1$ è il valore vietato.</p>
-<p class="eq">$$y=1 \quad\text{contro}\quad \ce{y\neq1}$$</p>
-</div>
-<div class="passo finale" hidden>
-<p class="spieg">La coppia $(-3;1)$ non è accettabile e non ci sono altre soluzioni.</p>
+<div class="passo finale">
+<p class="spieg">La coppia $(-3;1)$ non è accettabile ed era l'unica:</p>
 <p class="eq">$$\text{sistema impossibile}$$</p>
 </div>
-<div class="comandi">
-<button type="button" class="btn-passo">passo successivo</button>
-<button type="button" class="btn-reset" aria-label="Ricomincia">&#8634;</button>
-</div>
 </div>
 
-<p>La coppia $(-3;1)$ è comparsa perché, moltiplicando per $y-1$, si è trattato quel fattore come se non fosse nullo.
-Per questo le condizioni di esistenza si scrivono prima di risolvere e si verificano alla fine.</p>
-
-
-<nav class="nav-unita"><a class="precedente" href="../10-sistemi-letterali-e-discussione-parametrica/index.html"><span class="dir">&larr; Precedente</span><span class="tit">Sistemi letterali</span></a><a class="successiva" href="../12-radici-quadrate-cubiche-e-n-esime/index.html"><span class="dir">Successiva &rarr;</span><span class="tit">Radici quadrate, cubiche e n-esime</span></a></nav>
+<nav class="nav-unita"><a class="precedente" href="../10-sistemi-letterali-e-discussione-parametrica/index.html"><span class="dir">&larr; Precedente</span><span class="tit">Sistemi letterali</span></a><a class="successiva" href="../79-sistemi-e-problemi/index.html"><span class="dir">Successiva &rarr;</span><span class="tit">Sistemi e problemi</span></a></nav>
 <footer><p>Matematica seconda &middot; Sistemi lineari di equazioni &middot; Unità 08</p></footer>
 
 </div>
@@ -172,42 +141,6 @@ Per questo le condizioni di esistenza si scrivono prima di risolvere e si verifi
   window.allineaQuaderno=allinea;
   window.addEventListener('load',allinea);window.addEventListener('resize',allinea);
   if(document.fonts&&document.fonts.ready)document.fonts.ready.then(allinea);
-})();
-</script>
-<script>
-/* --- passaggi a comparsa, uno per volta --- */
-(function(){
-  var esercizi=[].slice.call(document.querySelectorAll('.es')).map(function(es){
-    return {passi:[].slice.call(es.querySelectorAll('.passo')),
-            avanti:es.querySelector('.btn-passo'),
-            reset:es.querySelector('.btn-reset')};
-  });
-  var tutti=document.getElementById('b-tutti');
-  function visibili(e){return e.passi.filter(function(p){return !p.hidden;}).length;}
-  function aggiorna(e){e.avanti.disabled=visibili(e)>=e.passi.length;}
-  function aggiornaTutti(){
-    var chiusi=esercizi.some(function(e){return visibili(e)<e.passi.length;});
-    tutti.textContent=chiusi?'Mostra tutti i passaggi':'Nascondi tutti i passaggi';
-  }
-  function mostra(e,n){e.passi.forEach(function(p,i){p.hidden=i>=n;});aggiorna(e);}
-  esercizi.forEach(function(e){
-    e.avanti.addEventListener('click',function(){
-      mostra(e,visibili(e)+1); aggiornaTutti();
-      if(window.allineaQuaderno)allineaQuaderno();
-    });
-    e.reset.addEventListener('click',function(){
-      mostra(e,0); aggiornaTutti();
-      if(window.allineaQuaderno)allineaQuaderno();
-    });
-    aggiorna(e);
-  });
-  if(tutti)tutti.addEventListener('click',function(){
-    var apri=esercizi.some(function(e){return visibili(e)<e.passi.length;});
-    esercizi.forEach(function(e){mostra(e,apri?e.passi.length:0);});
-    aggiornaTutti();
-    if(window.allineaQuaderno)allineaQuaderno();
-  });
-  aggiornaTutti();
 })();
 </script>
 </body>
