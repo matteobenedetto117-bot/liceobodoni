@@ -3,6 +3,24 @@
 File per l'insegnante: raccoglie correzioni e aggiunte rispetto alla traccia manoscritta.
 Non è visibile agli studenti e non è collegato dalle pagine del sito.
 
+## Rinnovo del 27/12/2026 — appunti 5S 2026/27
+Ordine delle unità 07–17 adeguato al lavoro svolto in classe (derivate prima della continuità); le altre
+mantengono il numero e gli indirizzi delle pagine non cambiano. Vecchio → nuovo: 12→07, 13→08, 14→09,
+15→10, 16→11, 17→12, 07→13, 09→14, 08→15, 10→16, 11→17. I titoli delle voci qui sotto hanno già il numero nuovo;
+le note precedenti a questa data possono citare i numeri vecchi. Gli argomenti non svolti quest'anno restano.
+- Unità 06: gerarchia degli infiniti resa schematica, esempi della traccia.
+- Unità 07: riscritta (x² in 2, 4x² in x generico); figura con Δx e Δy; «funzione derivabile» sta nella 18.
+- Unità 08 e 09: un esempio della traccia accanto a ogni regola; figura con cursore passata a sin x / x.
+- Unità 13: condizione con i limiti sinistro e destro in formula.
+- Unità 14: ricerca dei punti da controllare; esempi (x²+3)/(x−1), (x²+6x+9)/(x+3), funzione a tratti.
+- Unità 15: figura del teorema dei valori intermedi.
+- Unità 16: procedimento di ricerca degli asintoti.
+- Unità 17: tolto il grafico probabile, che si fa con lo studio di funzione (unità 28); quattro esempi con parametri.
+- Unità 18: procedimento in tre passi ed esempio |x| al posto di |x²−4|/(x−2)+2x²; classificazione invariata.
+- Rettifiche alla traccia: a > 0 in aˣ e logₐx; parentesi in 1/(x²+4x)·(2x+4); II specie anche per limite laterale
+  inesistente; dominio di √(x+2): x ≥ −2; 1/x² nel calcolo di m; per |x| la derivata non è definita in 0; le
+  discontinuità di f′ sono punti da controllare, non sempre punti di non derivabilità.
+
 ## Calibrazione di riferimento
 Circa 200 parole per pagina di traccia manoscritta. L'unità 01 è lo standard approvato:
 1460 parole su 10 pagine di traccia (146/pagina).
@@ -243,7 +261,7 @@ teorema del confronto, a pagina 21.
 - Revisione: titolo invariato (rifatta il 02/10/2026 con le regole nuove). Introduzione di due frasi ripresa dal vecchio sommario; ripristinati i titoletti «Infinitesimi e loro confronto», «Il principio di sostituzione», «Infiniti e loro confronto», «Gerarchia degli infiniti» (recuperati dalla versione 3aff9db). Testo in frasi complete: definizioni, i due elenchi dei confronti (una condizione per voce, con soggetto e verbo), frase su equivalenza e sostituzione per gli infiniti, nota «solo fattori, mai addendi», legenda della gerarchia, didascalia; nell'«Esempio 1» frase che spiega la sostituzione, nell'«Esempio 2» due frasi di commento ai limiti riprese dalla traccia. Nessuna nuova correzione (i sei limiti e le equivalenze riverificati con SymPy; restano le correzioni della gerarchia con α, β, a e della didascalia del grafico). Impaginazione: formula del principio di sostituzione dentro il riquadro .def ora con il proprio riquadro azzurro; margine di una riga per i paragrafi dopo elenchi e formule. Figura invariata (gerarchia in scala logaritmica con cursore su x). Nessun esempio tolto, nessuna figura decorativa.
 - Correzione 07/10/2026: tolta la frase introduttiva sotto il titolo.
 
-## Unità 07 — Continuità in un punto e in un intervallo
+## Unità 13 — Continuità in un punto e in un intervallo
 - Parole: 413 su 4 pagine di traccia (28–31)
 - Rettifica: nessuna. Verificato con SymPy che il dominio di $\sqrt{x+2}$ è $x\geq-2$ (soluzione di
   $x+2\geq0$) e che $\lim_{x\to-2^+}\sqrt{x+2}=0$.
@@ -255,7 +273,7 @@ teorema del confronto, a pagina 21.
   invariato.
 - Revisione (13/10/2026, regole 13/10): parole 326 → 198 (tabella e formule inline incluse nel conteggio). Titolo invariato. Apertura a domanda al posto della frase introduttiva; tolti i titoletti «Continuità in un punto» (ripeteva il titolo) e «Continuità in un intervallo» (sezione di una definizione); tenuti «Funzioni continue nel loro dominio» e «Proprietà delle funzioni continue». Definizioni in .def accorciate, condizioni e continuità unilaterali in elenco, tolta la frase «se anche una sola delle due condizioni non è soddisfatta…» (conseguenza dell'elenco), proprietà in elenco senza i nomi delle operazioni, composta in mezza riga; didascalie brevissime. Ipotesi mantenute (limite finito, g(x) ≠ 0, n ∈ ℕ∖{0}, f iniettiva e continua in un intervallo). Nessuna comparsa da togliere. Nessuna correzione concettuale. Figure invariate (due figure a due pannelli, grafico con cursore su c). Nessun esempio tolto, nessuna figura decorativa.
 
-## Unità 08 — Weierstrass, valori intermedi, esistenza degli zeri
+## Unità 15 — Weierstrass, valori intermedi, esistenza degli zeri
 - Parole: 551 su 3 pagine di traccia (32–34)
 - Rettifica: nessuna. Verificato con SymPy che $f(x)=x^3-x-1$ è continua su $\mathbb{R}$, che
   $f(1)=-1$, $f(2)=5$ e che l'unica soluzione reale dell'equazione è $\approx1{,}3247$, interna a
@@ -273,7 +291,7 @@ teorema del confronto, a pagina 21.
   perciò sono state unificate in un solo grafico invece di duplicarle.
 - Revisione (13/10/2026, regole 13/10): parole 378 → 195. Pagina già a quaderno: tolta la frase «L'unità presenta…», apertura a domanda; definizione di massimo e minimo assoluto in una riga; teoremi in .def con etichetta «Teorema»; tolte le frasi esplicative (legame fra Weierstrass e valori intermedi, commento finale dell'esempio); condizione sufficiente non necessaria in .nota; esempio «Dati… Stabilire…». Ipotesi (intervallo chiuso e limitato, continuità, segni opposti agli estremi) tutte mantenute. Didascalie accorciate. Nessuna comparsa, nessuna correzione (radice ≈ 1,3247 riverificata). Figure invariate. Nessun esempio tolto, nessuna figura decorativa.
 
-## Unità 09 — Punti di discontinuità e di singolarità
+## Unità 14 — Punti di discontinuità e di singolarità
 - Parole: 538 su 5 pagine di traccia (35–39)
 - Rettifica: nella traccia (pag. 39), l'esempio di singolarità eliminabile su
   $f(x)=(1-x^2)/(x-1)$ assegna il valore $-1$ a $x=1$ nella funzione ridefinita, ma il limite
@@ -287,7 +305,7 @@ teorema del confronto, a pagina 21.
   dopo l'esempio 2 riprende lo stesso disegno con asintoto doppio che compare in testa a pag. 38.
 - Revisione (14/10/2026, regole 13/10): parole 328 → 143. Pagina già a quaderno: apertura a domanda; tolti i titoletti «Discontinuità e singolarità», «Prima specie», «Seconda specie», «Terza specie, o eliminabili» (ripetevano le etichette dei .def, ora «Prima specie», «Seconda specie», «Terza specie (eliminabile)»), restano «Esempio 1» ed «Esempio 2»; definizioni in forma condizione → nome; tolta la frase sulla differenza di dominio (ripeteva le didascalie); esempi «Dati… Classificare…» con conclusione in una riga; didascalie senza verbo. Nessuna comparsa da togliere. Nessuna correzione (limiti laterali di 5/(x²−1) in ±1 e lim (1−x²)/(x−1) = −2 riverificati). Figure invariate. Nessun esempio tolto, nessuna figura decorativa.
 
-## Unità 10 — Asintoti verticali, orizzontali e obliqui
+## Unità 16 — Asintoti verticali, orizzontali e obliqui
 - Parole: 606 su circa 5,5 pagine di traccia equivalenti (coda di pag. 39, dopo l'ultimo esempio
   dell'unità 10, più le pagine 40–44 intere).
 - Rettifica: nessuna. Verificati con SymPy tutti i limiti dell'esempio verticale/orizzontale su
@@ -303,7 +321,7 @@ teorema del confronto, a pagina 21.
   senza sviluppo; resta così anche qui.
 - Revisione (14/10/2026, regole 13/10): titolo invariato. Parole 422 → 205 (sopra 200 di poco: la pagina contiene quattro definizioni, il teorema di m e q e due esempi; conteggio comprensivo dei simboli inline). Tagli: introduzione sostituita da una domanda; tolto il titoletto «Che cos'è un asintoto»; tenuti «Asintoti verticali», «Asintoti orizzontali», «Asintoti obliqui», «Esempio 1», «Esempio 2»; definizioni e casi destro/sinistro in forma caso → conseguenza; procedura di ricerca degli asintoti verticali in mezza riga; nota sull'asintoto obliquo in una frase; esempi in forma «f(x) = …, dominio … Cercare …» con conclusioni in mezza riga; tolta la frase di raccordo fra m e q. Ipotesi mantenute (m ≠ 0; teorema valido se l'asintoto esiste; f(x) → ±∞ come condizione per l'obliquo). Didascalie abbreviate; corretto un refuso nella didascalia del grafico dell'esempio 2 («obliquo ,»). Nessuna comparsa da togliere. Controllo concettuale: limiti in ±1, y = 4, m = 3, q = 1 da entrambi i lati e distanza 2/(x − 1) riverificati con SymPy, nessuna correzione. Figure invariate (undici schizzi SVG calcolati, grafico dell'esempio 2 con cursore). Nessun esempio tolto, nessuna figura decorativa.
 
-## Unità 11 — Grafico probabile e funzioni con parametri
+## Unità 17 — Funzioni con parametri
 - Parole: 417 su 5 pagine di traccia (45–49)
 - Rettifica: nessuna. Verificati con SymPy tutti i passaggi di entrambi gli esempi: la disparità
   di $f(x)=(x^2-1)/x$, gli zeri $\pm1$, il segno $-1<x<0 \lor x>1$, i limiti in $x=0$
@@ -318,7 +336,7 @@ teorema del confronto, a pagina 21.
   derivata prima, non ancora nel bagaglio a questo punto del percorso.
 - Revisione (14/10/2026, regole 13/10): titolo invariato. Parole 383 → 154. Pagina già a quaderno: introduzione di due frasi sostituita da una domanda; tolto il titoletto «La procedura in sei passi» (la procedura è nel .def «Grafico probabile in sei passi», voci brevi senza verbo, simmetrie in forma caso → conseguenza); osservazione sulle funzioni pari/dispari in mezza riga; esempi in forma «Dati: … Calcolare/Tracciare …» con righe di raccordo brevissime prima di ogni formula; frase introduttiva di «Funzioni con parametri» ridotta a una riga (titoletto tenuto: argomento distinto); didascalia accorciata. Nessuna comparsa da togliere. Controllo concettuale con SymPy: disparità, zeri ±1, segno, limiti in 0, m = 1 e termine noto 0 per (x² − 1)/x; p = −1, q = 2, limiti −∞ in −2, m = 1 e termine noto −4 per (x³ − 1)/(x + 2)²: nessuna correzione. Nell'esempio 2 il termine noto dell'asintoto non è più chiamato q (prima la lettera indicava sia il parametro sia il termine noto): resta il limite che vale −4. Figura invariata (grafico calcolato con cursore). Nessun esempio tolto, nessuna figura decorativa.
 
-## Unità 12 — Rapporto incrementale, definizione di derivata, significato geometrico
+## Unità 07 — Definizione di derivata
 - Parole: 450 su 4 pagine di traccia (50–53), conteggio del solo testo prosastico (formule
   escluse).
 - Rettifica: nessuna. Verificati con SymPy sia il rapporto incrementale di $f(x)=x^2-x$ in
@@ -335,7 +353,7 @@ teorema del confronto, a pagina 21.
   arriveranno dall'unità 17 in poi.
 - Revisione (15/10/2026, regole 13/10): parole 371 → 154. Titolo invariato. Tolti l'introduzione, la frase prima della barra dei risultati e i titoletti «Il rapporto incrementale» e «Funzione derivabile» (la sezione resta nel riquadro .def con etichetta); tenuti «Definizione di derivata», «Esempio 1», «Esempio 2». Apertura a domanda; rapporto incrementale in .def con la sola formula; dimostrazione della pendenza della secante in mezza riga + formula; passaggio secante → tangente, significato geometrico e notazioni in elenco caso → conseguenza; ipotesi della definizione ([a,b], c interno, limite finito) e tre condizioni di derivabilità mantenute in forma breve. Comparse tolte: tasti «risultato», «Mostra tutti i risultati», «passo successivo»/↺, attributi hidden e i due script relativi; quesito e risultato (riquadro verde) e passaggi tutti visibili, con riga grigia brevissima. Nessuna correzione concettuale (f'(3) = 5 e D(4x²) = 8x riverificati con SymPy). Impaginazione a quaderno invariata. Figura interattiva invariata (secante con cursore su h); didascalia accorciata. Nessun esempio tolto, nessuna figura decorativa.
 
-## Unità 13 — Derivate fondamentali e regole di derivazione
+## Unità 08 — Derivate fondamentali e regole di derivazione
 - Parole: 336 su 4 pagine di traccia (54–57).
 - Rettifica: nessuna. Verificati con SymPy tutte le derivate fondamentali e tutti gli esempi:
   $D(5x^8)=40x^7$, $D(-3\ln x)=-3/x$, $D(\tfrac{2}{3}\cos x)=-\tfrac{2}{3}\sin x$; le somme
@@ -350,7 +368,7 @@ teorema del confronto, a pagina 21.
   unità è solo il repertorio di regole, senza ancora funzioni composte o studio di funzione.
 - Revisione (15/10/2026, regole 13/10): parole 352 → 108. Titolo invariato. Pagina già a quaderno. Introduzione sostituita da una domanda; titoletti «Le derivate fondamentali» e «Le regole di derivazione» accorciati, tolto «Reciproco e quoziente di funzioni» (regole riunite sotto «Regole di derivazione»); tolte la frase di presentazione della tabella, la frase su ln e = 1 (ripeteva la colonna «Caso particolare») e la frase introduttiva delle regole; enunciati a parole delle cinque regole tolti (ripetevano le formule), restano le formule in .def con etichetta; dimostrazione del quoziente e derivate di tan e cot introdotte da mezza riga; spiegazioni dei passaggi brevissime. Comparse tolte: tasto «Mostra tutti i risultati», tasti «risultato», «passo successivo» e ↺, attributi hidden su risultati e passaggi, relativi script e stili: quesiti, risultati (riquadro verde) e passaggi visibili all'apertura. Ipotesi mantenute (α ≠ 0, a > 0 e a ≠ 1, f(x) ≠ 0, g(x) ≠ 0). Nessuna correzione concettuale (regole del reciproco e del quoziente, D tan x, D cot x, D logₐ x, y = x sin x e y = (3x² − 1)/(x² + x) riverificati con SymPy). Figura con cursore su x₀ invariata, didascalia accorciata. Nessun esempio tolto, nessuna figura decorativa.
 
-## Unità 14 — Funzioni composte, funzione inversa, goniometriche inverse
+## Unità 09 — Funzioni composte, funzione inversa, goniometriche inverse
 - Parole: 338 su 5 pagine di traccia (58–62).
 - Rettifica: nessuna. Verificati con SymPy tutti i passaggi: le tre derivate di funzioni
   composte ($\ln(x^2+2)$, $(x^3+2x)^3$, $e^{2x+1}$), la potenza di funzione
@@ -369,7 +387,7 @@ teorema del confronto, a pagina 21.
   studio di funzione in cui questi quesiti compaiono di solito.
 - Revisione (15/10/2026, regole 13/10): parole 447 → 173 (tabella compresa). Titolo invariato. Pagina già a quaderno. Tolta l'introduzione, apertura a domanda; titoletti accorciati («Funzione composta», «Funzione inversa», «Goniometriche inverse», «Funzione elevata a funzione», «Prodotto di tre funzioni»; restano «Esempio 1» ed «Esempio 2»), tenuti perché gli argomenti sono distinti; spiegazione della regola della catena ridotta a mezza riga, tolti i raccordi prima della potenza e della catena tripla; simmetria dei grafici di f e f⁻¹ in una frase; domini e codomini di arcsin e arccos in elenco (con cos y ≥ 0 e sin y ≥ 0); tolta la frase che presentava la tabella; nota e funzione elevata a funzione in una frase (condizione f(x) > 0 mantenuta); prodotto di tre funzioni ridotto alla formula; righe grigie dei passaggi accorciate. Comparse tolte: «Mostra tutti i risultati», tasti «risultato», «passo successivo»/↺, attributi hidden e i due script; quesiti, risultati e passaggi tutti visibili. Nessuna correzione (derivate di ln(x²+2), x^x, arcsin, arccos, arctan, arccot e la formula di f^g riverificate con SymPy). Figura con cursore invariata (didascalia accorciata). Nessun esempio tolto, nessuna figura decorativa.
 
-## Unità 15 — Domini e derivate di ordine superiore
+## Unità 10 — Domini e derivate di ordine superiore
 - Parole: 201 su 3 pagine di traccia (63–65), conteggio del solo testo prosastico (formule
   escluse).
 - Rettifica: nessuna. Verificato con SymPy che per $f(x)=x^3-2x+1$ si ha $f'(x)=3x^2-2$,
@@ -384,7 +402,7 @@ teorema del confronto, a pagina 21.
   ancora uno studio di funzione.
 - Revisione (15/10/2026, regole 13/10): parole 298 → 151 (tabella compresa). Titolo invariato. Pagina già a quaderno. Tolta l'introduzione, apertura a domanda (k ∈ ℤ in mezza riga); tolto il titoletto «I domini delle funzioni elementari» e la frase che presentava la tabella; i due paragrafi su esponente variabile ed esponente irrazionale ridotti a quattro voci d'elenco caso → conseguenza (condizioni f(x) > 0 / f(x) ≥ 0 mantenute, esempio y = x^π tenuto); titoletto «Le derivate di ordine superiore al primo» → «Derivate di ordine superiore», raccordo «Se f′(x) è derivabile…» (ipotesi mantenuta); definizione accorciata; passaggi dell'esempio da quattro a due con righe grigie brevissime. Comparse tolte: «Mostra tutti i risultati», tasto «risultato», «passo successivo»/↺, attributi hidden, regole CSS e i due script; quesito, risultato e passaggi visibili. Nessuna correzione (derivate di x³ − 2x + 1 riverificate con SymPy). Nessuna figura. Nessun esempio tolto.
 
-## Unità 16 — Retta tangente, retta normale, punti stazionari
+## Unità 11 — Retta tangente, retta normale, punti stazionari
 - Parole: 731 su 4 pagine di traccia (66–69), conteggio del testo visibile incluse le
   formule inline (il solo testo prosastico è nettamente inferiore).
 - Rettifica: nessuna. Verificati con SymPy tutti i passaggi: $f(x)=x^2+2x$ dà $f(1)=3$,
@@ -401,7 +419,7 @@ teorema del confronto, a pagina 21.
   compaiono di solito.
 - Revisione (16/10/2026, regole 13/10): parole 454 → 185. Pagina già a quaderno: apertura a domanda (tolta la frase «Questa unità ricava…»), raccordi in mezza riga (retta per un punto, y₀ = f(x₀) e m = f'(x₀), punto stazionario, normale, curve tangenti), tolte le frasi d'introduzione dentro i .def (resta «Se f'(x₀) ≠ 0» per la normale), minimo / massimo / flesso in elenco caso → conseguenza e didascalie dei tre pannelli ridotte a «Minimo», «Massimo», «Flesso a tangente orizzontale», nota in una riga, tolte le frasi introduttive degli esempi e la conclusione dell'Esempio 2 (il risultato è nel riquadro verde), spiegazioni dei passaggi brevissime. Titoletti tenuti (argomenti distinti): «La retta tangente», «Punti stazionari», «La retta normale», «Esempio 1», «Curve tangenti fra loro», «Esempio 2». Comparse tolte: «Mostra tutti i risultati», «risultato», «passo successivo»/↺, attributi hidden, CSS relativo e i due script; quesiti, risultati e passaggi tutti visibili. Nessuna correzione (tangente y = 4x − 1, normale y = −x/4 + 13/4, tangenza in x₀ = −1/2 riverificate con SymPy). Figure con cursore invariate (didascalie accorciate). Da controllare: 185 parole (titoletti ed etichette compresi), sopra 160 per i quattro argomenti e i due esempi.
 
-## Unità 17 — Tangenti da un punto esterno e angolo fra due curve
+## Unità 12 — Tangenti da un punto esterno e angolo fra due curve
 - Parole: 409 su 3 pagine di traccia (70–72), conteggio del testo visibile incluse le
   formule inline.
 - Rettifica: la traccia scrive $\gamma=\arctan\frac67=40^\circ$ usando un segno di
