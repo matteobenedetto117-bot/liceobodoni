@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rifrazione della luce e legge di Snell-Cartesio — Fisica quarta</title>
+<link rel="stylesheet" href="../../../assets/stile.css">
+<style>
+html{font-size:165%}
+/* quaderno: righe ogni --r, testo allineato alle righe */
+:root{--r:1.8rem}
+body{line-height:var(--r);background-image:linear-gradient(to bottom,transparent 1.3rem,var(--riga) 1.3rem,var(--riga) calc(1.3rem + 1px),transparent calc(1.3rem + 1px));background-size:100% var(--r);background-attachment:scroll}
+.foglio p,.foglio h1,.foglio h2,.foglio nav.briciole,.occhiello{margin-top:0;margin-bottom:0}
+h1{font-size:2.4rem;line-height:calc(2*var(--r))}
+h2{font-size:1.45rem;line-height:var(--r)}
+.occhiello,nav.briciole{line-height:var(--r)}
+header.testata{padding:0;margin:0;border-bottom:0}
+.foglio>p+p{margin-top:var(--r)}
+.foglio h2{margin-top:var(--r)}
+.foglio,header.testata{display:flex;flex-direction:column}
+header.testata{padding-top:var(--r)}
+h1{position:relative;top:.5rem}
+.def{display:flow-root;background:#fff;border:1px solid var(--riga);border-left:4px solid var(--blu);border-radius:10px;padding:0 18px}
+.nota{display:flow-root;background:#fdf6f5;border:1px solid var(--riga);border-left:4px solid var(--rosso);border-radius:10px;padding:0 18px}
+.def .et,.nota .et{font-family:var(--sans);font-size:.74rem;letter-spacing:.14em;text-transform:uppercase;color:var(--grigio);display:block;line-height:var(--r);padding-top:calc(var(--r)*.5)}
+.def p,.nota p{padding-bottom:calc(var(--r)*.5);line-height:var(--r)}
+.def ul{margin:0;padding-bottom:calc(var(--r)*.5)}
+.foglio>.fig,.foglio>.def,.foglio>.nota,.foglio>ul{margin:var(--r) 0 0}
+.foglio li{line-height:var(--r)}
+.foglio>.eq{margin-top:var(--r);text-align:center;background:var(--blu-chiaro);border-radius:10px;padding:calc(var(--r)*.5) 22px;font-size:1.1rem;overflow-x:auto}
+.foglio>.eq+.eq{margin-top:calc(var(--r)*.5)}
+.eq mjx-container{margin:0!important}
+.foglio>.eq.principio{background:#f6e4e2;color:var(--rosso);font-weight:600}
+.leg{font-family:var(--sans);font-size:.9rem;color:var(--grigio)}
+.fig{background:#fff;border:1px solid var(--riga);border-radius:10px;padding:16px 18px;text-align:center}
+.fig svg{max-width:100%;height:auto}
+.fig .did{font-family:var(--sans);font-size:.9rem;color:var(--grigio);margin:10px 0 0;line-height:1.4}
+.cursore{display:flex;align-items:center;justify-content:center;gap:12px;font-family:var(--sans);font-size:.9rem;margin-top:8px;line-height:1.4;flex-wrap:wrap}
+.cursore input{width:min(260px,50%)}
+.ok{color:var(--verde);font-weight:600}
+.cursore .val{font-variant-numeric:tabular-nums;color:var(--blu);font-weight:600;min-width:5.5em;text-align:left}
+.cursore .val sup{font-size:.7em;line-height:0}
+.letture{display:flex;justify-content:center;gap:18px;flex-wrap:wrap;font-family:var(--sans);font-size:.9rem;line-height:1.4;margin-top:8px;font-variant-numeric:tabular-nums}
+.letture b{color:var(--blu)}
+.passo{font-family:var(--sans);font-size:.9rem;color:var(--grigio)}
+.did-parti{display:grid;grid-template-columns:repeat(var(--n),1fr);gap:16px;margin-top:6px}
+.did-parti .did{margin:0}
+.def .eq{background:var(--blu-chiaro);border-radius:10px;padding:calc(var(--r)*.5) 22px;text-align:center;font-size:1.1rem;margin:0 0 calc(var(--r)*.5);overflow-x:auto}
+.def .eq.principio{background:#f6e4e2;color:var(--rosso);font-weight:600}
+.foglio>ul+p,.foglio>.def+p,.foglio>.fig+p{margin-top:var(--r)}
+@media(max-width:700px){.foglio>*,.es>*,.def>*{max-width:100%;min-width:0}
+.foglio .eq{overflow-x:auto;overflow-y:hidden;padding-left:10px;padding-right:10px}
+.foglio li mjx-container,.foglio>p:not(.eq) mjx-container,.def p:not(.eq) mjx-container,.nota mjx-container{max-width:100%;overflow-x:auto;overflow-y:hidden;display:inline-block}}
+</style>
+<script>window.MathJax={tex:{inlineMath:[['$','$']],displayMath:[['$$','$$']]},startup:{pageReady:function(){return MathJax.startup.defaultPageReady().then(function(){if(window.allineaQuaderno)allineaQuaderno();});}}};</script>
+<script id="MathJax-script" async src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/3.2.2/es5/tex-mml-chtml.js"></script>
+</head>
+<body>
+<div class="foglio">
+
+<header class="testata">
+  <nav class="briciole"><a href="../../index.html">&larr; Fisica quarta</a></nav>
+  <p class="occhiello">Ottica &middot; Unità 37</p>
+  <h1>Rifrazione della luce e legge di Snell-Cartesio</h1>
+</header>
+
+<p>Nel vuoto la luce viaggia a $c\approx3{,}00\cdot10^{8}$ m/s; in un materiale trasparente è più lenta.</p>
+
+<h2>Indice di rifrazione</h2>
+
+<div class="def"><span class="et">Indice di rifrazione</span>
+<p class="eq">$$n=\frac{c}{v}$$</p>
+<p>$c$: velocità della luce nel vuoto; $v$: velocità della luce nel mezzo.</p></div>
+
+<ul>
+<li>aria: $n=1{,}000293$, praticamente $1$;</li>
+<li>acqua: $n=1{,}33$;</li>
+<li>vetro: $n=1{,}52$.</li>
+</ul>
+
+<p>Indice di rifrazione maggiore → luce più lenta.</p>
+
+<h2>Legge di Snell-Cartesio</h2>
+
+<p>Quando passa da un mezzo a un altro, la luce cambia direzione. Con $\theta_1$ e $\theta_2$ angoli dei raggi rispetto alla normale:</p>
+
+<div class="def"><span class="et">Legge di Snell-Cartesio</span>
+<p class="eq principio">$$n_1\sin\theta_1=n_2\sin\theta_2$$</p></div>
+
+<div class="fig">
+<svg id="g-snell" viewBox="0 0 520 250" xmlns="http://www.w3.org/2000/svg" style="width:100%;max-width:620px" role="img" aria-label="Due passaggi da un mezzo a un altro: dall'aria all'acqua il raggio si avvicina alla normale, dall'acqua all'aria si allontana"></svg>
+<div class="cursore"><label for="c-snell">$\theta_1$</label><input id="c-snell" type="range" min="0" max="45" step="1" value="30"><span class="val" id="v-snell"></span></div>
+<div class="letture" id="l-snell"></div>
+<div class="did-parti" style="--n:2"><p class="did">$n_2&gt;n_1$: dall'aria all'acqua</p><p class="did">$n_1&gt;n_2$: dall'acqua all'aria</p></div>
+</div>
+
+<ul>
+<li>$n_2&gt;n_1$ → $\theta_2&lt;\theta_1$: il raggio si avvicina alla normale;</li>
+<li>$n_1&gt;n_2$ → $\theta_2&gt;\theta_1$: il raggio si allontana dalla normale;</li>
+<li>$\theta_1=0$ (raggio perpendicolare alla superficie) → $\theta_2=0$: la direzione non cambia.</li>
+</ul>
+
+<nav class="nav-unita"><a class="precedente" href="../71-riflessione-della-luce/index.html"><span class="dir">&larr; Precedente</span><span class="tit">Riflessione della luce</span></a><a class="successiva" href="../73-riflessione-totale-e-angolo-limite/index.html"><span class="dir">Successiva &rarr;</span><span class="tit">Riflessione totale e angolo limite</span></a></nav>
+<footer><p>Fisica quarta &middot; Ottica &middot; Unità 37</p></footer>
+
+</div>
+<script>
+(function(){
+  var sel='.foglio h1,.foglio h2,.foglio>p,.foglio>ul,.foglio nav.briciole,.def,.nota,.fig,nav.nav-unita';
+  function allinea(){var scorrimento=window.scrollY;
+    var R=parseFloat(getComputedStyle(document.documentElement).fontSize)*1.8;
+    var els=[].slice.call(document.querySelectorAll(sel));
+    els.forEach(function(e){e.style.marginTop='';});
+    els.forEach(function(e){
+      var top=e.getBoundingClientRect().top+window.scrollY, d=Math.ceil(top/R-0.02)*R-top;
+      if(d>0.5)e.style.marginTop=((parseFloat(getComputedStyle(e).marginTop)||0)+d)+'px';
+    });
+  if(window.scrollY!==scorrimento)window.scrollTo(0,scorrimento);
+  }
+  window.allineaQuaderno=allinea;
+  window.addEventListener('load',allinea);window.addEventListener('resize',allinea);
+  if(document.fonts&&document.fonts.ready)document.fonts.ready.then(allinea);
+})();
+</script>
+<script>
+(function(){
+  var NS='http://www.w3.org/2000/svg';
+  function el(p,t,a){var e=document.createElementNS(NS,t);for(var k in a)e.setAttribute(k,a[k]);p.appendChild(e);return e;}
+  function txt(p,x,y,s,a){var e=el(p,'text',Object.assign({x:x,y:y,'font-family':'sans-serif','font-size':13,fill:'var(--inchiostro)','text-anchor':'middle'},a||{}));e.textContent=s;return e;}
+  function num(v,d){return v.toFixed(d).replace('.',',').replace('-','−');}
+  var R=Math.PI/180;
+  /* raggio di luce con la punta di freccia a metà */
+  function raggio(p,x1,y1,x2,y2,c,k){
+    var a=Math.atan2(y2-y1,x2-x1),mx=x1+(x2-x1)*(k||.55),my=y1+(y2-y1)*(k||.55),s=9;
+    el(p,'line',{x1:x1,y1:y1,x2:x2,y2:y2,stroke:c,'stroke-width':2.4});
+    el(p,'path',{d:'M'+(mx+s*Math.cos(a))+','+(my+s*Math.sin(a))+' L'+(mx-s*Math.cos(a-.55))+','+(my-s*Math.sin(a-.55))+' L'+(mx-s*Math.cos(a+.55))+','+(my-s*Math.sin(a+.55))+' Z',fill:c});
+  }
+  /* arco fra due direzioni, angoli in gradi misurati in senso orario dalla verticale verso l'alto */
+  function arco(p,x,y,r,a,b,c){
+    if(Math.abs(b-a)<1)return;
+    var P=function(g){return (x+r*Math.sin(g*R)).toFixed(1)+','+(y-r*Math.cos(g*R)).toFixed(1);};
+    el(p,'path',{d:'M'+P(a)+' A'+r+','+r+' 0 0 '+(b>a?1:0)+' '+P(b),fill:'none',stroke:c||'var(--inchiostro)','stroke-width':1.4});
+  }
+  function vuota(g){while(g.firstChild)g.removeChild(g.firstChild);}
+  var S=document.getElementById('g-snell'),c=document.getElementById('c-snell'),v=document.getElementById('v-snell'),l=document.getElementById('l-snell'); if(!S)return;
+  var y=122,L=108,g;
+  [[0,'aria','acqua',false],[270,'acqua','aria',true]].forEach(function(q){
+    el(S,'rect',{x:q[0]+6,y:q[3]?12:y,width:238,height:110,fill:'var(--blu)','fill-opacity':.13});
+    el(S,'line',{x1:q[0]+6,y1:y,x2:q[0]+244,y2:y,stroke:'var(--inchiostro)','stroke-width':1.8});
+    el(S,'line',{x1:q[0]+125,y1:12,x2:q[0]+125,y2:232,stroke:'var(--grigio)','stroke-width':1.3,'stroke-dasharray':'6 4'});
+    txt(S,q[0]+236,30,'n₁ '+q[1],{'text-anchor':'end'});txt(S,q[0]+14,222,'n₂ '+q[2],{'text-anchor':'start'});
+  });
+  g=el(S,'g',{});
+  function pan(x,n1,n2,a){
+    var b=Math.asin(n1/n2*Math.sin(a*R))/R;
+    raggio(g,x-L*Math.sin(a*R),y-L*Math.cos(a*R),x,y,'var(--rosso)');
+    raggio(g,x,y,x+L*Math.sin(b*R),y+L*Math.cos(b*R),'var(--blu)');
+    arco(g,x,y,40,-a,0,'var(--rosso)');arco(g,x,y,40,180,180-b,'var(--blu)');
+    var ra=a<28?80:56, rb=b<28?80:56;
+    if(a>=12)txt(g,x-ra*Math.sin(a/2*R),y-ra*Math.cos(a/2*R)+4,'θ₁',{fill:'var(--rosso)','font-size':14});
+    if(b>=12)txt(g,x+rb*Math.sin(b/2*R),y+rb*Math.cos(b/2*R)+5,'θ₂',{fill:'var(--blu)','font-size':14});
+    return b;
+  }
+  function dis(){
+    var a=+c.value; vuota(g);
+    var b1=pan(125,1,1.33,a), b2=pan(395,1.33,1,a);
+    v.innerHTML=a+'°';
+    l.innerHTML='<span>aria → acqua: &theta;<sub>2</sub> = <b>'+num(b1,1)+'°</b></span><span>acqua → aria: &theta;<sub>2</sub> = <b>'+num(b2,1)+'°</b></span>';
+  }
+  c.addEventListener('input',dis);dis();
+})();
+</script>
+</body>
+</html>

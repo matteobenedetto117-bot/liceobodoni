@@ -39,6 +39,9 @@ h1{position:relative;top:.5rem}
 .cursore{display:flex;align-items:center;justify-content:center;gap:12px;font-family:var(--sans);font-size:.9rem;margin-top:8px;line-height:1.4;flex-wrap:wrap}
 .cursore input{width:min(260px,50%)}
 .cursore .val{font-variant-numeric:tabular-nums;color:var(--blu);font-weight:600;min-width:5.5em;text-align:left}
+@media(max-width:700px){.foglio>*,.es>*,.def>*{max-width:100%;min-width:0}
+.foglio .eq{overflow-x:auto;overflow-y:hidden;padding-left:10px;padding-right:10px}
+.foglio li mjx-container,.foglio>p:not(.eq) mjx-container,.def p:not(.eq) mjx-container,.nota mjx-container{max-width:100%;overflow-x:auto;overflow-y:hidden;display:inline-block}}
 </style>
 <script>window.MathJax={tex:{inlineMath:[['$','$']],displayMath:[['$$','$$']]},startup:{pageReady:function(){return MathJax.startup.defaultPageReady().then(function(){if(window.allineaQuaderno)allineaQuaderno();});}}};</script>
 <script id="MathJax-script" async src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/3.2.2/es5/tex-mml-chtml.js"></script>
@@ -58,24 +61,24 @@ h1{position:relative;top:.5rem}
 
 <ul>
 <li>punto di massimo → <strong>cresta</strong>;</li>
-<li>punto di minimo → <strong>ventre</strong>.</li>
+<li>punto di minimo → <strong>valle</strong>.</li>
 </ul>
 
 <div class="def">
 <span class="et">Ampiezza</span>
-<p>$A$: distanza fra la posizione di equilibrio e una cresta (o un ventre); si misura in m.</p>
+<p>$A$: distanza fra la posizione di equilibrio e una cresta (o una valle); si misura in m.</p>
 </div>
 
 <div class="def">
 <span class="et">Lunghezza d'onda</span>
-<p>$\lambda$: distanza fra due creste consecutive (o due ventri consecutivi); si misura in m.</p>
+<p>$\lambda$: distanza fra due creste consecutive (o due valli consecutive); si misura in m.</p>
 </div>
 
 <p>Punti a distanza $\lambda$ → punti <strong>corrispondenti</strong>: in ogni istante stessa posizione e stesso verso del moto.</p>
 
 <div class="fig">
 <svg id="onda" viewBox="0 0 400 225" xmlns="http://www.w3.org/2000/svg" style="width:100%;max-width:420px" role="img"
-     aria-label="Onda armonica con creste, ventre, ampiezza A e lunghezza d'onda λ; al variare del tempo l'onda avanza verso destra e due punti a distanza λ oscillano insieme"></svg>
+     aria-label="Onda armonica con creste, valle, ampiezza A e lunghezza d'onda λ; al variare del tempo l'onda avanza verso destra e due punti a distanza λ oscillano insieme"></svg>
 <div class="cursore"><label for="cur-t">tempo</label><input id="cur-t" type="range" min="0" max="40" step="1" value="0"><span class="val" id="val-t"></span></div>
 <p class="did">Punti rossi: due punti corrispondenti. In un periodo $T$ l'onda avanza di $\lambda$.</p>
 </div>
@@ -92,7 +95,7 @@ h1{position:relative;top:.5rem}
 <p>$f$: numero di oscillazioni complete in un secondo; hertz (Hz): 1 Hz = 1 s⁻¹.</p>
 </div>
 
-<p class="eq">$$f = \frac{1}{T}$$</p>
+<p class="eq">$$f = \frac{1}{T} \qquad\qquad T = \frac{1}{f}$$</p>
 
 <h2>Velocità di propagazione</h2>
 
@@ -103,7 +106,7 @@ h1{position:relative;top:.5rem}
 <p class="eq">$$v = \frac{\lambda}{T} = \lambda f$$</p>
 </div>
 
-<nav class="nav-unita"><a class="precedente" href="../19-che-cos-e-un-onda-classificazioni/index.html"><span class="dir">&larr; Precedente</span><span class="tit">Che cos'è un'onda: classificazioni</span></a><a class="successiva" href="../21-onde-su-una-corda/index.html"><span class="dir">Successiva &rarr;</span><span class="tit">Onde su una corda</span></a></nav>
+<nav class="nav-unita"><a class="precedente" href="../19-che-cos-e-un-onda-classificazioni/index.html"><span class="dir">&larr; Precedente</span><span class="tit">Che cos'è un'onda: classificazioni</span></a><a class="successiva" href="../22-la-funzione-d-onda-armonica/index.html"><span class="dir">Successiva &rarr;</span><span class="tit">La funzione d'onda armonica</span></a></nav>
 <footer><p>Fisica quarta &middot; Onde e suono &middot; Unità 18</p></footer>
 
 </div>
@@ -151,7 +154,7 @@ h1{position:relative;top:.5rem}
   var creste=[0,1,2].map(function(){return el('circle',{r:4,fill:'var(--inchiostro)'},sopra);});
   var vent=el('circle',{r:4,fill:'var(--inchiostro)'},sopra);
   var tCr=txt(sopra,0,0,'cresta',{'text-anchor':'start',fill:'var(--inchiostro)'}),
-      tVe=txt(sopra,0,0,'ventre',{fill:'var(--inchiostro)'});
+      tVe=txt(sopra,0,0,'valle',{fill:'var(--inchiostro)'});
   var pt=PX.map(function(){return el('circle',{r:5.5,fill:'var(--rosso)'},sopra);});
 
   var cur=document.getElementById('cur-t'), val=document.getElementById('val-t');
@@ -167,7 +170,7 @@ h1{position:relative;top:.5rem}
     bl.setAttribute('x1',x1);bl.setAttribute('x2',x2);bl.setAttribute('y1',yb);bl.setAttribute('y2',yb);
     [[t1,x1],[t2,x2]].forEach(function(g){g[0].setAttribute('x1',g[1]);g[0].setAttribute('x2',g[1]);g[0].setAttribute('y1',yb-5);g[0].setAttribute('y2',yb+5);});
     tl.setAttribute('x',(x1+x2)/2);tl.setAttribute('y',yb-8);
-    // etichetta "cresta" sulla seconda cresta, "ventre" sul ventre fra le prime due
+    // etichetta "cresta" sulla seconda cresta, "valle" sulla valle fra le prime due
     var xc=x2; tCr.setAttribute('x',xc+8);tCr.setAttribute('y',Y0-A-6);
     var xv=c0+L/2; vent.setAttribute('cx',xv);vent.setAttribute('cy',Y0+A);
     tVe.setAttribute('x',xv);tVe.setAttribute('y',Y0+A+18);

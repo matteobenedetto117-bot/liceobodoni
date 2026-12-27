@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Riflessione totale e angolo limite — Fisica quarta</title>
+<link rel="stylesheet" href="../../../assets/stile.css">
+<style>
+html{font-size:165%}
+/* quaderno: righe ogni --r, testo allineato alle righe */
+:root{--r:1.8rem}
+body{line-height:var(--r);background-image:linear-gradient(to bottom,transparent 1.3rem,var(--riga) 1.3rem,var(--riga) calc(1.3rem + 1px),transparent calc(1.3rem + 1px));background-size:100% var(--r);background-attachment:scroll}
+.foglio p,.foglio h1,.foglio h2,.foglio nav.briciole,.occhiello{margin-top:0;margin-bottom:0}
+h1{font-size:2.4rem;line-height:calc(2*var(--r))}
+h2{font-size:1.45rem;line-height:var(--r)}
+.occhiello,nav.briciole{line-height:var(--r)}
+header.testata{padding:0;margin:0;border-bottom:0}
+.foglio>p+p{margin-top:var(--r)}
+.foglio h2{margin-top:var(--r)}
+.foglio,header.testata{display:flex;flex-direction:column}
+header.testata{padding-top:var(--r)}
+h1{position:relative;top:.5rem}
+.def{display:flow-root;background:#fff;border:1px solid var(--riga);border-left:4px solid var(--blu);border-radius:10px;padding:0 18px}
+.nota{display:flow-root;background:#fdf6f5;border:1px solid var(--riga);border-left:4px solid var(--rosso);border-radius:10px;padding:0 18px}
+.def .et,.nota .et{font-family:var(--sans);font-size:.74rem;letter-spacing:.14em;text-transform:uppercase;color:var(--grigio);display:block;line-height:var(--r);padding-top:calc(var(--r)*.5)}
+.def p,.nota p{padding-bottom:calc(var(--r)*.5);line-height:var(--r)}
+.def ul{margin:0;padding-bottom:calc(var(--r)*.5)}
+.foglio>.fig,.foglio>.def,.foglio>.nota,.foglio>ul{margin:var(--r) 0 0}
+.foglio li{line-height:var(--r)}
+.foglio>.eq{margin-top:var(--r);text-align:center;background:var(--blu-chiaro);border-radius:10px;padding:calc(var(--r)*.5) 22px;font-size:1.1rem;overflow-x:auto}
+.foglio>.eq+.eq{margin-top:calc(var(--r)*.5)}
+.eq mjx-container{margin:0!important}
+.foglio>.eq.principio{background:#f6e4e2;color:var(--rosso);font-weight:600}
+.leg{font-family:var(--sans);font-size:.9rem;color:var(--grigio)}
+.fig{background:#fff;border:1px solid var(--riga);border-radius:10px;padding:16px 18px;text-align:center}
+.fig svg{max-width:100%;height:auto}
+.fig .did{font-family:var(--sans);font-size:.9rem;color:var(--grigio);margin:10px 0 0;line-height:1.4}
+.cursore{display:flex;align-items:center;justify-content:center;gap:12px;font-family:var(--sans);font-size:.9rem;margin-top:8px;line-height:1.4;flex-wrap:wrap}
+.cursore input{width:min(260px,50%)}
+.ok{color:var(--verde);font-weight:600}
+.cursore .val{font-variant-numeric:tabular-nums;color:var(--blu);font-weight:600;min-width:5.5em;text-align:left}
+.cursore .val sup{font-size:.7em;line-height:0}
+.letture{display:flex;justify-content:center;gap:18px;flex-wrap:wrap;font-family:var(--sans);font-size:.9rem;line-height:1.4;margin-top:8px;font-variant-numeric:tabular-nums}
+.letture b{color:var(--blu)}
+.passo{font-family:var(--sans);font-size:.9rem;color:var(--grigio)}
+.did-parti{display:grid;grid-template-columns:repeat(var(--n),1fr);gap:16px;margin-top:6px}
+.did-parti .did{margin:0}
+.def .eq{background:var(--blu-chiaro);border-radius:10px;padding:calc(var(--r)*.5) 22px;text-align:center;font-size:1.1rem;margin:0 0 calc(var(--r)*.5);overflow-x:auto}
+.def .eq.principio{background:#f6e4e2;color:var(--rosso);font-weight:600}
+.foglio>ul+p,.foglio>.def+p,.foglio>.fig+p{margin-top:var(--r)}
+@media(max-width:700px){.foglio>*,.es>*,.def>*{max-width:100%;min-width:0}
+.foglio .eq{overflow-x:auto;overflow-y:hidden;padding-left:10px;padding-right:10px}
+.foglio li mjx-container,.foglio>p:not(.eq) mjx-container,.def p:not(.eq) mjx-container,.nota mjx-container{max-width:100%;overflow-x:auto;overflow-y:hidden;display:inline-block}}
+</style>
+<script>window.MathJax={tex:{inlineMath:[['$','$']],displayMath:[['$$','$$']]},startup:{pageReady:function(){return MathJax.startup.defaultPageReady().then(function(){if(window.allineaQuaderno)allineaQuaderno();});}}};</script>
+<script id="MathJax-script" async src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/3.2.2/es5/tex-mml-chtml.js"></script>
+</head>
+<body>
+<div class="foglio">
+
+<header class="testata">
+  <nav class="briciole"><a href="../../index.html">&larr; Fisica quarta</a></nav>
+  <p class="occhiello">Ottica &middot; Unità 38</p>
+  <h1>Riflessione totale e angolo limite</h1>
+</header>
+
+<p>Un laser sott'acqua è puntato verso la superficie. Il raggio passa dall'acqua ($n_1$) all'aria ($n_2&lt;n_1$) e si allontana dalla normale. Che cosa succede se si aumenta l'inclinazione?</p>
+
+<div class="fig">
+<svg id="g-tot" viewBox="0 0 460 270" xmlns="http://www.w3.org/2000/svg" style="width:100%;max-width:540px" role="img" aria-label="Raggio dall'acqua all'aria: al crescere dell'angolo di incidenza il raggio rifratto si avvicina alla superficie; oltre l'angolo limite il raggio è tutto riflesso"></svg>
+<div class="cursore"><label for="c-tot">$\theta_1$</label><input id="c-tot" type="range" min="0" max="75" step="1" value="35"><span class="val" id="v-tot"></span></div>
+<div class="letture" id="l-tot"></div>
+<p class="did">Dall'acqua ($n_1=1{,}33$) all'aria ($n_2\approx1$)</p>
+</div>
+
+<ul>
+<li>$\theta_1$ aumenta → il raggio uscente si avvicina alla superficie dell'acqua;</li>
+<li>$\theta_1=\theta_L$ (<strong>angolo limite</strong>) → il raggio uscente è radente alla superficie: $\theta_2=90°$;</li>
+<li>$\theta_1&gt;\theta_L$ → nessun raggio esce: la superficie si comporta come uno specchio.</li>
+</ul>
+
+<div class="def"><span class="et">Riflessione totale</span>
+<p>Fenomeno per cui la luce non passa nel secondo mezzo ed è tutta riflessa. Avviene per angoli uguali o superiori all'angolo limite, solo se $n_1&gt;n_2$.</p></div>
+
+<h2>Calcolo dell'angolo limite</h2>
+
+<p>Nella legge di Snell-Cartesio si pone $\theta_2=90°$, con $\sin90°=1$:</p>
+
+<p class="eq">$$n_1\sin\theta_L=n_2\sin90°=n_2$$</p>
+
+<div class="def"><span class="et">Angolo limite fra due mezzi</span>
+<p class="eq principio">$$\sin\theta_L=\frac{n_2}{n_1}\qquad (n_1&gt;n_2)$$</p></div>
+
+<h2>Esempio</h2>
+
+<p>Dati: acqua $n_1=1{,}33$, aria $n_2\approx1$. Calcolare l'angolo limite.</p>
+
+<p class="eq">$$\sin\theta_L=\frac{1}{1{,}33}\qquad\Longrightarrow\qquad\theta_L=\sin^{-1}\left(\frac{1}{1{,}33}\right)\approx48{,}8°$$</p>
+
+<nav class="nav-unita"><a class="precedente" href="../72-rifrazione-della-luce-e-legge-di-snell-cartesio/index.html"><span class="dir">&larr; Precedente</span><span class="tit">Rifrazione della luce e legge di Snell-Cartesio</span></a><a class="successiva" href="../37-la-carica-elettrica/index.html"><span class="dir">Successiva &rarr;</span><span class="tit">La carica elettrica</span></a></nav>
+<footer><p>Fisica quarta &middot; Ottica &middot; Unità 38</p></footer>
+
+</div>
+<script>
+(function(){
+  var sel='.foglio h1,.foglio h2,.foglio>p,.foglio>ul,.foglio nav.briciole,.def,.nota,.fig,nav.nav-unita';
+  function allinea(){var scorrimento=window.scrollY;
+    var R=parseFloat(getComputedStyle(document.documentElement).fontSize)*1.8;
+    var els=[].slice.call(document.querySelectorAll(sel));
+    els.forEach(function(e){e.style.marginTop='';});
+    els.forEach(function(e){
+      var top=e.getBoundingClientRect().top+window.scrollY, d=Math.ceil(top/R-0.02)*R-top;
+      if(d>0.5)e.style.marginTop=((parseFloat(getComputedStyle(e).marginTop)||0)+d)+'px';
+    });
+  if(window.scrollY!==scorrimento)window.scrollTo(0,scorrimento);
+  }
+  window.allineaQuaderno=allinea;
+  window.addEventListener('load',allinea);window.addEventListener('resize',allinea);
+  if(document.fonts&&document.fonts.ready)document.fonts.ready.then(allinea);
+})();
+</script>
+<script>
+(function(){
+  var NS='http://www.w3.org/2000/svg';
+  function el(p,t,a){var e=document.createElementNS(NS,t);for(var k in a)e.setAttribute(k,a[k]);p.appendChild(e);return e;}
+  function txt(p,x,y,s,a){var e=el(p,'text',Object.assign({x:x,y:y,'font-family':'sans-serif','font-size':13,fill:'var(--inchiostro)','text-anchor':'middle'},a||{}));e.textContent=s;return e;}
+  function num(v,d){return v.toFixed(d).replace('.',',').replace('-','−');}
+  var R=Math.PI/180;
+  /* raggio di luce con la punta di freccia a metà */
+  function raggio(p,x1,y1,x2,y2,c,k){
+    var a=Math.atan2(y2-y1,x2-x1),mx=x1+(x2-x1)*(k||.55),my=y1+(y2-y1)*(k||.55),s=9;
+    el(p,'line',{x1:x1,y1:y1,x2:x2,y2:y2,stroke:c,'stroke-width':2.4});
+    el(p,'path',{d:'M'+(mx+s*Math.cos(a))+','+(my+s*Math.sin(a))+' L'+(mx-s*Math.cos(a-.55))+','+(my-s*Math.sin(a-.55))+' L'+(mx-s*Math.cos(a+.55))+','+(my-s*Math.sin(a+.55))+' Z',fill:c});
+  }
+  /* arco fra due direzioni, angoli in gradi misurati in senso orario dalla verticale verso l'alto */
+  function arco(p,x,y,r,a,b,c){
+    if(Math.abs(b-a)<1)return;
+    var P=function(g){return (x+r*Math.sin(g*R)).toFixed(1)+','+(y-r*Math.cos(g*R)).toFixed(1);};
+    el(p,'path',{d:'M'+P(a)+' A'+r+','+r+' 0 0 '+(b>a?1:0)+' '+P(b),fill:'none',stroke:c||'var(--inchiostro)','stroke-width':1.4});
+  }
+  function vuota(g){while(g.firstChild)g.removeChild(g.firstChild);}
+  var S=document.getElementById('g-tot'),c=document.getElementById('c-tot'),v=document.getElementById('v-tot'),l=document.getElementById('l-tot'); if(!S)return;
+  var x=230,y=125,L=118,LIM=Math.asin(1/1.33)/R;
+  el(S,'rect',{x:8,y:y,width:444,height:137,fill:'var(--blu)','fill-opacity':.13});
+  el(S,'line',{x1:8,y1:y,x2:452,y2:y,stroke:'var(--inchiostro)','stroke-width':1.8});
+  el(S,'line',{x1:x,y1:8,x2:x,y2:258,stroke:'var(--grigio)','stroke-width':1.3,'stroke-dasharray':'6 4'});
+  txt(S,16,26,'aria n₂',{'text-anchor':'start'});txt(S,16,252,'acqua n₁',{'text-anchor':'start'});
+  var g=el(S,'g',{});
+  function dis(){
+    var a=+c.value, tot=a>=LIM; vuota(g);
+    raggio(g,x-L*Math.sin(a*R),y+L*Math.cos(a*R),x,y,'var(--rosso)');
+    arco(g,x,y,40,180,180+a,'var(--rosso)');
+    if(a>=14)txt(g,x-56*Math.sin(a/2*R),y+56*Math.cos(a/2*R)+5,'θ₁',{fill:'var(--rosso)','font-size':14});
+    if(!tot){
+      var b=Math.asin(1.33*Math.sin(a*R))/R;
+      raggio(g,x,y,x+L*Math.sin(b*R),y-L*Math.cos(b*R),'var(--blu)');
+      arco(g,x,y,40,0,b,'var(--blu)');
+      if(b>=14)txt(g,x+56*Math.sin(b/2*R),y-56*Math.cos(b/2*R)+4,'θ₂',{fill:'var(--blu)','font-size':14});
+      l.innerHTML='<span>&theta;<sub>2</sub> = <b>'+num(b,1)+'°</b></span><span>raggio rifratto</span>';
+    }else{
+      raggio(g,x,y,x+L*Math.sin(a*R),y+L*Math.cos(a*R),'var(--verde)');
+      arco(g,x,y,40,180,180-a,'var(--verde)');
+      txt(g,x+56*Math.sin(a/2*R),y+56*Math.cos(a/2*R)+5,'θ₁',{fill:'var(--verde)','font-size':14});
+      l.innerHTML='<span class="ok">riflessione totale</span><span>&theta;<sub>L</sub> ≈ 48,8°</span>';
+    }
+    v.innerHTML=a+'°';
+  }
+  c.addEventListener('input',dis);dis();
+})();
+</script>
+</body>
+</html>
