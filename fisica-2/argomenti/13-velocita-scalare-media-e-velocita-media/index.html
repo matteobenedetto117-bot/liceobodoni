@@ -39,6 +39,9 @@ h1{position:relative;top:.5rem}
 .cursore .ok{color:var(--verde);font-weight:700}
 .def .eq{background:var(--blu-chiaro);border-radius:10px;padding:calc(var(--r)*.5) 22px;text-align:center;font-size:1.1rem;margin:0 0 calc(var(--r)*.5)}
 .def ul{margin:0;padding-bottom:calc(var(--r)*.5)}
+@media(max-width:700px){.foglio>*,.es>*,.def>*{max-width:100%;min-width:0}
+.foglio .eq{overflow-x:auto;overflow-y:hidden;padding-left:10px;padding-right:10px}
+.foglio li mjx-container,.foglio>p:not(.eq) mjx-container,.def p:not(.eq) mjx-container,.nota mjx-container{max-width:100%;overflow-x:auto;overflow-y:hidden;display:inline-block}}
 </style>
 <script>window.MathJax={tex:{inlineMath:[['$','$']],displayMath:[['$$','$$']]},startup:{pageReady:function(){return MathJax.startup.defaultPageReady().then(function(){if(window.allineaQuaderno)allineaQuaderno();});}}};</script>
 <script id="MathJax-script" async src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/3.2.2/es5/tex-mml-chtml.js"></script>
@@ -106,7 +109,7 @@ h1{position:relative;top:.5rem}
 <div class="def"><span class="et">Velocità scalare media</span>
 <p>Rapporto fra la distanza percorsa $d$ e l'intervallo di tempo $\Delta t$ impiegato.</p>
 <p class="eq">$$v_{sm} = \frac{d}{\Delta t}$$</p>
-<p>Unità: m/s o km/h. Non è mai negativa: non tiene conto del verso.</p>
+<p>Unità: m/s o km/h. La distanza non è mai negativa, quindi nemmeno $v_{sm}$: non dipende dal verso del moto.</p>
 </div>
 
 <h2>Velocità media</h2>
@@ -117,7 +120,12 @@ h1{position:relative;top:.5rem}
 <p>$x_0$, $t_0$: posizione e istante iniziali; $x_f$, $t_f$: posizione e istante finali.</p>
 </div>
 
-<p>Ha un segno: positiva se lo spostamento è nel verso positivo dell'asse, negativa se è nel verso opposto.</p>
+<p>Ha lo stesso segno dello spostamento:</p>
+<ul>
+<li>$\Delta x&gt;0$, moto nel verso dell'asse → $v_m&gt;0$;</li>
+<li>$\Delta x&lt;0$, moto nel verso opposto → $v_m&lt;0$;</li>
+<li>$\Delta x=0$, punto di arrivo uguale al punto di partenza → $v_m=0$.</li>
+</ul>
 
 <h2>Esempio 1</h2>
 
@@ -143,10 +151,15 @@ h1{position:relative;top:.5rem}
 <p>Velocità media fra due istanti: pendenza della retta <strong>secante</strong> che unisce i due punti del diagramma spazio-tempo.</p>
 </div>
 
+<div class="fig">
+<svg id="f-sec" viewBox="0 0 500 230" xmlns="http://www.w3.org/2000/svg" style="width:100%;max-width:560px" role="img" aria-label="Due diagrammi spazio-tempo: a sinistra la secante 1-2 sale e la secante 3-4 scende; a destra la secante 5-6 è orizzontale"></svg>
+<p class="did">Secanti: 1-2 sale, 3-4 scende, 5-6 orizzontale</p>
+</div>
+
 <ul>
-<li>secante che sale ($x$ cresce): velocità media positiva;</li>
-<li>secante che scende ($x$ diminuisce): velocità media negativa;</li>
-<li>secante orizzontale (posizione finale uguale a quella iniziale): velocità media nulla.</li>
+<li>secante 1-2 in salita: $x_2&gt;x_1$ → $v_{m,12}=\tfrac{x_2-x_1}{t_2-t_1}&gt;0$;</li>
+<li>secante 3-4 in discesa: $x_4&lt;x_3$ → $v_{m,34}=\tfrac{x_4-x_3}{t_4-t_3}&lt;0$;</li>
+<li>secante 5-6 orizzontale: $x_6=x_5$ → $v_{m,56}=\tfrac{x_6-x_5}{t_6-t_5}=0$.</li>
 </ul>
 
 <h2>Esempio 2</h2>
@@ -277,6 +290,39 @@ h1{position:relative;top:.5rem}
   window.allineaQuaderno=allinea;
   window.addEventListener('load',allinea);window.addEventListener('resize',allinea);
   if(document.fonts&&document.fonts.ready)document.fonts.ready.then(allinea);
+})();
+</script>
+<script>
+(function(){
+  var NS='http://www.w3.org/2000/svg';
+  function el(p,t,a){var e=document.createElementNS(NS,t);for(var k in a)e.setAttribute(k,a[k]);p.appendChild(e);return e;}
+  function txt(p,x,y,s,a){var e=el(p,'text',Object.assign({x:x,y:y,'font-family':'sans-serif','font-size':13,fill:'var(--inchiostro)','text-anchor':'middle'},a||{}));e.textContent=s;return e;}
+  function assi(S,id,x0,y0,x1,y1,yb,lx,ly){
+    var m=el(el(S,'defs',{}),'marker',{id:id,markerWidth:7,markerHeight:7,refX:5,refY:3,orient:'auto',markerUnits:'strokeWidth'});
+    el(m,'path',{d:'M0,0 L6,3 L0,6 Z',fill:'var(--inchiostro)'});
+    el(S,'line',{x1:x0,y1:y0,x2:x1,y2:y0,stroke:'var(--inchiostro)','stroke-width':1.5,'marker-end':'url(#'+id+')'});
+    el(S,'line',{x1:x0,y1:yb||y0,x2:x0,y2:y1,stroke:'var(--inchiostro)','stroke-width':1.5,'marker-end':'url(#'+id+')'});
+    txt(S,x1-4,y0+18,lx,{'font-style':'italic'});txt(S,x0-13,y1+8,ly,{'font-style':'italic'});
+  }
+  function curva(S,f,a,b,X,Y,o){var d='';for(var i=0;i<=120;i++){var t=a+(b-a)*i/120;d+=(i?'L':'M')+X(t).toFixed(1)+','+Y(f(t)).toFixed(1);}el(S,'path',Object.assign({d:d,fill:'none',stroke:'var(--blu)','stroke-width':2.4},o||{}));}
+  function tr(S,pts){el(S,'polyline',{points:pts.map(function(p){return p.join(',');}).join(' '),fill:'none',stroke:'var(--grigio)','stroke-width':1,'stroke-dasharray':'4 3'});}
+  var S=document.getElementById('f-sec'); if(!S)return;
+  function f(t){return .4+2.8*Math.sin(Math.PI*t/6);}
+  function pan(id,x0,larg,punti,secanti){
+    var X=function(t){return x0+t*larg/6.4;},Y=function(x){return 190-x*48;};
+    assi(S,id,x0,190,x0+larg,14,0,'t','x');
+    curva(S,f,0,6,X,Y);
+    secanti.forEach(function(s){var a=punti[s[0]],b=punti[s[1]],k=(f(b[1])-f(a[1]))/(b[1]-a[1]),e=.25;
+      el(S,'line',{x1:X(a[1]-e),y1:Y(f(a[1])-k*e),x2:X(b[1]+e),y2:Y(f(b[1])+k*e),stroke:'var(--rosso)','stroke-width':2});});
+    punti.forEach(function(q){var x=X(q[1]),y=Y(f(q[1]));
+      tr(S,[[x,190],[x,y],[x0,y]]);
+      el(S,'circle',{cx:x,cy:y,r:4,fill:'var(--rosso)'});
+      txt(S,x+(q[1]<3?-9:9),y-8,q[0],{'font-weight':700,fill:'var(--rosso)'});
+      txt(S,x,206,'t'+q[2],{'font-size':12});
+      txt(S,x0-13,y+(q[3]||4),'x'+q[2],{'font-size':12});});
+  }
+  pan('fs1',40,215,[['1',.4,'₁',7],['2',2.2,'₂',0],['3',4.1,'₃',10],['4',5.05,'₄',2]],[[0,1],[2,3]]);
+  pan('fs2',305,180,[['5',1.2,'₅',-1],['6',4.8,'₆',12]],[[0,1]]);
 })();
 </script>
 </body>

@@ -2,6 +2,19 @@
 
 La statica dei fluidi (unità 01–08, pagine 1–17 degli appunti) è stata spostata in fisica prima il 22/09/2026: gli argomenti già presenti là sono stati uniti a quelli di prima, la relazione di laboratorio è diventata l'unità 56 di fisica prima.
 
+## Rinnovo del 28/12/2026 — appunti 2E 2026/27
+Ordine già uguale a quello svolto in classe: nessuna rinumerazione. L'unità 13 era già uguale. Non svolte, invariate: 01, 02,
+09, 12, 14–42.
+- 03: casi dei segni e figura con le secanti 1-2, 3-4, 5-6 (dalla traccia); restano gli esempi numerici del sito.
+- 04: tangente per (1 s; 2 m) e (3 s; 4 m), al posto di (1; 6) e (4; 9). 05: esempio x = 1 + 3t e grafico con velocità diverse.
+- 06: corpi A e B, auto e camion, passaggi numerici, diagramma spazio-tempo dell'incontro. 07: esempio 3 → 21 m/s in 3 s
+  (al posto di 0 → 100 km/h); a_m e v_m con la m minuscola come nella 03.
+- 08: legge oraria dall'area sotto il grafico v-t (al posto della velocità media). 10: passaggi completi, grafico spazio-tempo.
+- 11: sostituzione nel sistema delle tre leggi.
+- Rettifiche rispetto alla traccia: incontro a 1375 m con t = 89,9 s (con 90 s verrebbe 1377 m); v_C è il modulo, la velocità
+  del camion è negativa; l'area sotto v-t dà lo spostamento; nel grafico velocità-spazio con v₀ = 0 e a < 0 il corpo ha
+  v < 0 (ramo a sinistra; figura del sito corretta: a tratto continuo solo i rami dopo la partenza); caduta libera: soggetto solo alla forza peso.
+
 ## Unità 01 — Tipi di proporzionalità
 - Parole: 290 su 2 pagine di traccia (18–19)
 - Rettifica: nessuna. Verificato con SymPy che, ponendo x2=2x1: proporzionalità diretta y=kx dà y2/y1=2; inversa y=k/x dà y2/y1=1/2; quadratica y=kx² dà y2/y1=4 — coerenti coi risultati scritti in traccia.

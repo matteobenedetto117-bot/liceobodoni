@@ -40,6 +40,9 @@ h1{position:relative;top:.5rem}
 .cursore .val{font-variant-numeric:tabular-nums}
 .def .eq{background:var(--blu-chiaro);border-radius:10px;padding:calc(var(--r)*.5) 22px;text-align:center;font-size:1.1rem;margin:0 0 calc(var(--r)*.5)}
 .def ul{margin:0;padding-bottom:calc(var(--r)*.5)}
+@media(max-width:700px){.foglio>*,.es>*,.def>*{max-width:100%;min-width:0}
+.foglio .eq{overflow-x:auto;overflow-y:hidden;padding-left:10px;padding-right:10px}
+.foglio li mjx-container,.foglio>p:not(.eq) mjx-container,.def p:not(.eq) mjx-container,.nota mjx-container{max-width:100%;overflow-x:auto;overflow-y:hidden;display:inline-block}}
 </style>
 <script>window.MathJax={tex:{inlineMath:[['$','$']],displayMath:[['$$','$$']]},startup:{pageReady:function(){return MathJax.startup.defaultPageReady().then(function(){if(window.allineaQuaderno)allineaQuaderno();});}}};</script>
 <script id="MathJax-script" async src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/3.2.2/es5/tex-mml-chtml.js"></script>
@@ -71,19 +74,23 @@ h1{position:relative;top:.5rem}
 <p>Pendenza della retta tangente al diagramma spazio-tempo nel punto. È il limite a cui tende la velocità media quando l'intervallo di tempo tende a zero.</p>
 </div>
 
-<p>La tangente è una retta: per calcolare la velocità istantanea in $A$ bastano due punti qualsiasi della tangente.</p>
+<p>La tangente è una retta: per calcolare la velocità istantanea bastano due punti qualsiasi della tangente.</p>
 
 <h2>Esempio 1</h2>
 
 <div class="fig">
 <svg id="tan" viewBox="0 0 400 260" xmlns="http://www.w3.org/2000/svg" style="width:100%;max-width:420px" role="img"
-     aria-label="Tangente in A con due punti letti: t = 1 s, x = 6 m e t = 4 s, x = 9 m"></svg>
-<p class="did">Sulla tangente in $A$ si leggono i punti $(1\ \text{s};\ 6\ \text{m})$ e $(4\ \text{s};\ 9\ \text{m})$.</p>
+     aria-label="Curva e tangente nel punto di 2 s e 3 m, con due punti letti: t = 1 s, x = 2 m e t = 3 s, x = 4 m"></svg>
+<p class="did">Tangente al grafico all'istante $t=2$ s: punti $A(1\ \text{s};\ 2\ \text{m})$ e $B(3\ \text{s};\ 4\ \text{m})$</p>
 </div>
 
-<p>Rapporto fra le differenze delle coordinate dei due punti:</p>
+<p>Coordinate lette sulla tangente:</p>
+<ul>
+<li>$A$: $t_A=1$ s, $x_A=2$ m;</li>
+<li>$B$: $t_B=3$ s, $x_B=4$ m.</li>
+</ul>
 
-<p class="eq">$$v_A = \frac{9\ \text{m} - 6\ \text{m}}{4\ \text{s} - 1\ \text{s}} = \frac{3\ \text{m}}{3\ \text{s}} = 1\ \text{m/s}$$</p>
+<p class="eq">$$v = \frac{\Delta x}{\Delta t} = \frac{4\ \text{m} - 2\ \text{m}}{3\ \text{s} - 1\ \text{s}} = \frac{2\ \text{m}}{2\ \text{s}} = 1\ \text{m/s}$$</p>
 
 <h2>Il segno della velocità istantanea</h2>
 
@@ -209,22 +216,19 @@ h1{position:relative;top:.5rem}
     cur.addEventListener('input',disegna);disegna();
   })();
 
-  // 3. lettura della tangente: retta di pendenza 1 m/s per (1 s; 6 m) e (4 s; 9 m)
+  // 3. lettura della tangente: retta di pendenza 1 m/s per (1 s; 2 m) e (3 s; 4 m), tangente in (2 s; 3 m)
   (function(){
     var svg=document.getElementById('tan');
-    var P=Piano(svg,'ftan',{X0:50,Y0:220,SX:64,SY:20,X1:392,Y1:14,tmax:5.1,xmax:9.8,tt:[1,4],tx:[6,9]});
-    [[1,6],[4,9]].forEach(function(q){
-      el(svg,'line',{x1:P.X(q[0]),y1:P.Y(q[1]),x2:P.X(q[0]),y2:220,stroke:'var(--riga)','stroke-width':1.2,'stroke-dasharray':'4,4'});
-      el(svg,'line',{x1:50,y1:P.Y(q[1]),x2:P.X(q[0]),y2:P.Y(q[1]),stroke:'var(--riga)','stroke-width':1.2,'stroke-dasharray':'4,4'});
+    var P=Piano(svg,'ftan',{X0:50,Y0:220,SX:64,SY:38,X1:392,Y1:14,tmax:5.1,xmax:5.2,tt:[1,2,3,4,5],tx:[1,2,3,4]});
+    [[1,2],[3,4]].forEach(function(q){
+      el(svg,'polyline',{points:P.X(q[0])+',220 '+P.X(q[0])+','+P.Y(q[1])+' 50,'+P.Y(q[1]),fill:'none',stroke:'var(--grigio)','stroke-width':1.1,'stroke-dasharray':'4,4'});
     });
+    P.curva(function(t){return 3+(t-2)-0.18*(t-2)*(t-2);},0.15,4.8);
     var r=el(svg,'line',{stroke:'var(--verde)','stroke-width':2.4});
-    P.retta(r,1,6,1,0,5);
-    el(svg,'line',{x1:P.X(1),y1:P.Y(6),x2:P.X(4),y2:P.Y(6),stroke:'var(--grigio)','stroke-width':1.4,'stroke-dasharray':'5,4'});
-    el(svg,'line',{x1:P.X(4),y1:P.Y(6),x2:P.X(4),y2:P.Y(9),stroke:'var(--grigio)','stroke-width':1.4,'stroke-dasharray':'5,4'});
-    txt(svg,P.X(2.5),P.Y(6)+18,'Δt = 3 s',{'font-size':12});
-    txt(svg,P.X(4)+10,P.Y(7.5)+4,'Δx = 3 m',{'font-size':12,'text-anchor':'start'});
-    [[1,6],[4,9]].forEach(function(q){el(svg,'circle',{cx:P.X(q[0]),cy:P.Y(q[1]),r:5.5,fill:'var(--rosso)',stroke:'#fff','stroke-width':2});});
-    txt(svg,P.X(1)-6,P.Y(6)-12,'A',{fill:'var(--rosso)','font-weight':700,'font-size':14,'text-anchor':'end'});
+    P.retta(r,2,3,1,0,4.1);
+    [[1,2,'A'],[3,4,'B']].forEach(function(q){el(svg,'circle',{cx:P.X(q[0]),cy:P.Y(q[1]),r:5.5,fill:'var(--rosso)',stroke:'#fff','stroke-width':2});
+      txt(svg,P.X(q[0])-8,P.Y(q[1])-10,q[2],{fill:'var(--rosso)','font-weight':700,'font-size':14,'text-anchor':'end'});});
+    el(svg,'circle',{cx:P.X(2),cy:P.Y(3),r:4.5,fill:'var(--inchiostro)'});
   })();
 })();
 (function(){

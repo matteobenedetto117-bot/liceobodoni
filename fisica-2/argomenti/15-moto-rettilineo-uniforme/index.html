@@ -41,6 +41,9 @@ h1{position:relative;top:.5rem}
 .cursore .val{font-variant-numeric:tabular-nums}
 .def .eq{background:var(--blu-chiaro);border-radius:10px;padding:calc(var(--r)*.5) 22px;text-align:center;font-size:1.1rem;margin:0 0 calc(var(--r)*.5)}
 .def ul{margin:0;padding-bottom:calc(var(--r)*.5)}
+@media(max-width:700px){.foglio>*,.es>*,.def>*{max-width:100%;min-width:0}
+.foglio .eq{overflow-x:auto;overflow-y:hidden;padding-left:10px;padding-right:10px}
+.foglio li mjx-container,.foglio>p:not(.eq) mjx-container,.def p:not(.eq) mjx-container,.nota mjx-container{max-width:100%;overflow-x:auto;overflow-y:hidden;display:inline-block}}
 </style>
 <script>window.MathJax={tex:{inlineMath:[['$','$']],displayMath:[['$$','$$']]},startup:{pageReady:function(){return MathJax.startup.defaultPageReady().then(function(){if(window.allineaQuaderno)allineaQuaderno();});}}};</script>
 <script id="MathJax-script" async src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/3.2.2/es5/tex-mml-chtml.js"></script>
@@ -82,7 +85,29 @@ h1{position:relative;top:.5rem}
 <p class="did">Diagramma spazio-tempo del MRU: retta che parte da $x_0$ all'istante $t = 0$, con pendenza $v$.</p>
 </div>
 
-<h2>Esempio</h2>
+<p>$x$ e $t$ sono generici: fissando uno dei due si ricava l'altro.</p>
+
+<h2>Esempio 1</h2>
+
+<p>Dati: $x_0=1$ m, $v=3$ m/s. Legge oraria e posizioni dopo 1 s e 2 s:</p>
+
+<p class="eq">$$x = 1\ \text{m} + 3\ \tfrac{\text{m}}{\text{s}}\cdot t$$</p>
+<p class="eq">$$t=1\ \text{s}\ \to\ x=4\ \text{m}\qquad\qquad t=2\ \text{s}\ \to\ x=7\ \text{m}$$</p>
+
+<h2>Grafico del MRU</h2>
+
+<div class="fig">
+<svg id="f-fascio" viewBox="0 0 360 210" xmlns="http://www.w3.org/2000/svg" style="width:100%;max-width:380px" role="img" aria-label="Tre rette che partono dalla stessa posizione iniziale: due salgono con pendenza diversa, una scende"></svg>
+<p class="did">Stessa posizione iniziale $x_0$, velocità diverse</p>
+</div>
+
+<ul>
+<li>retta che parte dalla posizione $x_0$;</li>
+<li>più la retta è inclinata, più il corpo è veloce;</li>
+<li>retta inclinata verso il basso → velocità negativa.</li>
+</ul>
+
+<h2>Esempio 2</h2>
 
 <p>Dati: $x_0 = 3$ m, $v = 1{,}3$ m/s. Posizione all'istante $t = 2{,}7$ s:</p>
 
@@ -160,6 +185,28 @@ h1{position:relative;top:.5rem}
   window.allineaQuaderno=allinea;
   window.addEventListener('load',allinea);window.addEventListener('resize',allinea);
   if(document.fonts&&document.fonts.ready)document.fonts.ready.then(allinea);
+})();
+</script>
+<script>
+(function(){
+  var NS='http://www.w3.org/2000/svg';
+  function el(p,t,a){var e=document.createElementNS(NS,t);for(var k in a)e.setAttribute(k,a[k]);p.appendChild(e);return e;}
+  function txt(p,x,y,s,a){var e=el(p,'text',Object.assign({x:x,y:y,'font-family':'sans-serif','font-size':13,fill:'var(--inchiostro)','text-anchor':'middle'},a||{}));e.textContent=s;return e;}
+  function assi(S,id,x0,y0,x1,y1,yb,lx,ly){
+    var m=el(el(S,'defs',{}),'marker',{id:id,markerWidth:7,markerHeight:7,refX:5,refY:3,orient:'auto',markerUnits:'strokeWidth'});
+    el(m,'path',{d:'M0,0 L6,3 L0,6 Z',fill:'var(--inchiostro)'});
+    el(S,'line',{x1:x0,y1:y0,x2:x1,y2:y0,stroke:'var(--inchiostro)','stroke-width':1.5,'marker-end':'url(#'+id+')'});
+    el(S,'line',{x1:x0,y1:yb||y0,x2:x0,y2:y1,stroke:'var(--inchiostro)','stroke-width':1.5,'marker-end':'url(#'+id+')'});
+    txt(S,x1-4,y0+18,lx,{'font-style':'italic'});txt(S,x0-13,y1+8,ly,{'font-style':'italic'});
+  }
+  function curva(S,f,a,b,X,Y,o){var d='';for(var i=0;i<=120;i++){var t=a+(b-a)*i/120;d+=(i?'L':'M')+X(t).toFixed(1)+','+Y(f(t)).toFixed(1);}el(S,'path',Object.assign({d:d,fill:'none',stroke:'var(--blu)','stroke-width':2.4},o||{}));}
+  function tr(S,pts){el(S,'polyline',{points:pts.map(function(p){return p.join(',');}).join(' '),fill:'none',stroke:'var(--grigio)','stroke-width':1,'stroke-dasharray':'4 3'});}
+  var S=document.getElementById('f-fascio'); if(!S)return;
+  assi(S,'ff1',60,170,320,14,0,'t','x');
+  [[230,28,'v > 0','var(--blu)',2.6],[230,80,'v > 0','var(--blu)',1.8],[230,194,'v < 0','var(--rosso)',2]].forEach(function(r){
+    el(S,'line',{x1:60,y1:115,x2:r[0],y2:r[1],stroke:r[3],'stroke-width':r[4]});
+    txt(S,r[0]+26,r[1]+4,r[2],{fill:r[3]});});
+  el(S,'circle',{cx:60,cy:115,r:4.5,fill:'var(--inchiostro)'});txt(S,43,119,'x₀');
 })();
 </script>
 </body>
