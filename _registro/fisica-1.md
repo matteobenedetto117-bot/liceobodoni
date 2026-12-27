@@ -1,5 +1,18 @@
 # Registro — Fisica prima
 
+## Rinnovo del 27/12/2026 — appunti 1A 2026/27
+Ordine già uguale a quello svolto in classe: nessuna rinumerazione. Le unità 05, 14, 18 e 22 erano già uguali e non sono
+cambiate. Gli argomenti non svolti (01–03, 24 e seguenti) restano.
+- 04: esempi della traccia, operazioni con numeri e potenze, espressione finale (= 2). 06, 07, 08: esempi della traccia.
+- 09: aggiunto il trapezio. 10: esempi della traccia e regola della notazione scientifica.
+- 11: area 3,27·10⁻⁴ m² e 186,68 → 186,7; tenuta la somma in notazione scientifica. 12: A = 7,8 m², V = 59 m³, d = 65 kg/m³.
+- 13: metodo della traccia (differenza × esponente dell'unità) come principale; tenute le frazioni di conversione con i loro esempi.
+- 15: figura con i quattro bersagli (dalla traccia). 16: arrotondamenti 3,62 ± 0,012 e 8,161 ± 0,1.
+- 17: periodo indicato con T. 19: oggetti del laboratorio e di casa. 20: x̄ nella formula. 21: scatola da spostare.
+- 23: 120 N e 140 N concordi e discordi (260 N, 20 N), anche in figura; forze non parallele prima del punta-coda.
+- Nessun errore di calcolo nella traccia. Unità 12: V = 59 m³ è dato come valore già arrotondato (con 59,3712 la densità
+  sarebbe 64 kg/m³).
+
 ## Unità 01 — Gli ambiti di studio della fisica
 - Parole: 214 su 1 pagina di traccia (pag. 3 del PDF)
 - Rettifica: nessuna. La traccia è corretta; la sola sistemazione è di forma, con gli ambiti resi come voci separate invece che come elenco puntato continuo.

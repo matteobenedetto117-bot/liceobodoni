@@ -46,6 +46,9 @@ h1{position:relative;top:.5rem}
 .tabella th,.tabella td{border:1px solid var(--riga);padding:0 12px;line-height:calc(var(--r) - 1px);background:#fff;text-align:left;vertical-align:top}
 .tabella th{color:var(--blu);font-weight:600}
 .cursore output.cas{min-width:11em}
+@media(max-width:700px){.foglio>*,.es>*,.def>*{max-width:100%;min-width:0}
+.foglio .eq{overflow-x:auto;overflow-y:hidden;padding-left:10px;padding-right:10px}
+.foglio li mjx-container,.foglio>p:not(.eq) mjx-container,.def p:not(.eq) mjx-container,.nota mjx-container{max-width:100%;overflow-x:auto;overflow-y:hidden;display:inline-block}}
 </style>
 </head>
 <body>
@@ -57,10 +60,10 @@ h1{position:relative;top:.5rem}
   <h1>Errori casuali e sistematici</h1>
 </header>
 
-<p>Ogni misura è affetta da errore: da dove viene e come si comporta?</p>
+<p>Ogni misura è affetta da errore: non esistono misure senza errore.</p>
 
 <div class="def"><span class="et">Errore di misura</span>
-<p>Incertezza della misura: margine entro il quale non si conosce il valore della grandezza (non una distrazione di chi misura).</p>
+<p>Incertezza della misura: margine entro il quale non si conosce il valore vero della grandezza (non una distrazione di chi misura).</p>
 </div>
 
 <p>Gli errori si dividono in due famiglie:</p>
@@ -89,8 +92,13 @@ h1{position:relative;top:.5rem}
 <tr><th></th><th>Errori casuali</th><th>Errori sistematici</th></tr>
 <tr><th>Origine</th><td>impossibilità di una precisione illimitata</td><td>strumenti difettosi o procedure sbagliate</td></tr>
 <tr><th>Evitabili</th><td>no</td><td>sì</td></tr>
-<tr><th>Verso</th><td>misure a volte in eccesso, a volte in difetto</td><td>misure errate sempre nello stesso verso</td></tr>
+<tr><th>Verso</th><td>misure a volte in eccesso, a volte in difetto</td><td>misure errate sempre in eccesso oppure sempre in difetto</td></tr>
 </table>
+
+<div class="fig">
+<svg id="fig-q" viewBox="0 0 420 336" xmlns="http://www.w3.org/2000/svg" style="width:100%;max-width:440px" role="img" aria-label="Quattro bersagli: colpi raccolti al centro, colpi sparsi intorno al centro, colpi raccolti ma lontani dal centro, colpi sparsi e lontani dal centro"></svg>
+<p class="did">Centro del bersaglio = valore vero; ogni punto è una misura</p>
+</div>
 
 <p>Ripetendo la misura più volte:</p>
 <ul>
@@ -178,6 +186,19 @@ h1{position:relative;top:.5rem}
     va.innerHTML=grado(a); vb.innerHTML=grado(b);
     if(window.allineaQuaderno)window.allineaQuaderno();
   }
+  /* i quattro casi: stessi dieci scarti, con dispersione e spostamento diversi */
+  (function(){
+    var Q=document.getElementById('fig-q'); if(!Q)return;
+    var gr={fill:'var(--grigio)','font-size':12,'text-anchor':'middle'};
+    T(Q,155,16,'piccoli errori casuali',gr);T(Q,325,16,'grandi errori casuali',gr);
+    [[106,'piccoli'],[262,'grandi']].forEach(function(r){T(Q,34,r[0]-14,r[1],gr);T(Q,34,r[0]+2,'errori',gr);T(Q,34,r[0]+18,'sistematici',gr);});
+    [[70,24,70,330],[240,24,240,330],[4,176,416,176]].forEach(function(l){el(Q,'line',{x1:l[0],y1:l[1],x2:l[2],y2:l[3],stroke:'var(--riga)','stroke-width':1.4});});
+    [[0,0,4],[1,0,20],[0,1,4],[1,1,13]].forEach(function(c){
+      var X=155+170*c[0]-(c[1]?22:0), Y=(c[1]?276:100), d=c[1]?46:0;
+      [38,13].forEach(function(R){el(Q,'circle',{cx:X,cy:Y,r:R,fill:'none',stroke:'var(--inchiostro)','stroke-width':1.6});});
+      g.forEach(function(q){el(Q,'circle',{cx:(X+d+c[2]*q[0]).toFixed(1),cy:(Y-d*.6+c[2]*q[1]).toFixed(1),r:2.6,fill:c[1]?'var(--rosso)':'var(--verde)'});});
+    });
+  })();
   ca.addEventListener('input',dis);cb.addEventListener('input',dis);dis();
 })();
 </script>
