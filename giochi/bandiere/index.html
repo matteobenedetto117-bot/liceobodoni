@@ -16,6 +16,8 @@
   button:active { transform:scale(.98); }
   .lvl { background:#eef2ff; color:var(--accent2); text-align:left; display:flex; justify-content:space-between; align-items:center; }
   .lvl:hover { background:#dfe7ff; }
+  .lvl.speciale { background:#e6f4ec; color:#14663a; margin-top:10px; border:2px solid #b7e0c6; }
+  .lvl.speciale:hover { background:#d4eedf; }
   .lvl small { font-weight:400; color:var(--muted); }
   .primary { background:var(--accent); color:#fff; }
   .primary:hover { background:var(--accent2); }
@@ -109,6 +111,9 @@ const LEVELS = [
     ["mv","Maldive"],["bn","Brunei"],["sg","Singapore"]
   ]}
 ];
+// Livello a parte: tutti i 193 Stati membri dell'ONU, in ordine casuale
+LEVELS.push({ nome: "🌍 Tutti gli Stati ONU", desc: "I 193 Paesi membri delle Nazioni Unite, in ordine casuale", speciale: true, bandiere: [["af","Afghanistan"],["al","Albania"],["dz","Algeria"],["ad","Andorra"],["ao","Angola"],["ag","Antigua e Barbuda"],["sa","Arabia Saudita"],["ar","Argentina"],["am","Armenia"],["au","Australia"],["at","Austria"],["az","Azerbaigian"],["bs","Bahamas"],["bh","Bahrein"],["bd","Bangladesh"],["bb","Barbados"],["be","Belgio"],["bz","Belize"],["bj","Benin"],["bt","Bhutan"],["by","Bielorussia"],["bo","Bolivia"],["ba","Bosnia-Erzegovina"],["bw","Botswana"],["br","Brasile"],["bn","Brunei"],["bg","Bulgaria"],["bf","Burkina Faso"],["bi","Burundi"],["kh","Cambogia"],["cm","Camerun"],["ca","Canada"],["cv","Capo Verde"],["cz","Cechia"],["td","Ciad"],["cl","Cile"],["cn","Cina"],["cy","Cipro"],["co","Colombia"],["km","Comore"],["cg","Congo"],["cd","Rep. Democratica del Congo"],["kp","Corea del Nord"],["kr","Corea del Sud"],["ci","Costa d'Avorio"],["cr","Costa Rica"],["hr","Croazia"],["cu","Cuba"],["dk","Danimarca"],["dm","Dominica"],["ec","Ecuador"],["eg","Egitto"],["sv","El Salvador"],["ae","Emirati Arabi Uniti"],["er","Eritrea"],["ee","Estonia"],["sz","Eswatini"],["et","Etiopia"],["fj","Figi"],["ph","Filippine"],["fi","Finlandia"],["fr","Francia"],["ga","Gabon"],["gm","Gambia"],["ge","Georgia"],["de","Germania"],["gh","Ghana"],["jm","Giamaica"],["jp","Giappone"],["dj","Gibuti"],["jo","Giordania"],["gr","Grecia"],["gd","Grenada"],["gt","Guatemala"],["gn","Guinea"],["gw","Guinea-Bissau"],["gq","Guinea Equatoriale"],["gy","Guyana"],["ht","Haiti"],["hn","Honduras"],["in","India"],["id","Indonesia"],["ir","Iran"],["iq","Iraq"],["ie","Irlanda"],["is","Islanda"],["mh","Isole Marshall"],["sb","Isole Salomone"],["il","Israele"],["it","Italia"],["kz","Kazakistan"],["ke","Kenya"],["kg","Kirghizistan"],["ki","Kiribati"],["kw","Kuwait"],["la","Laos"],["ls","Lesotho"],["lv","Lettonia"],["lb","Libano"],["lr","Liberia"],["ly","Libia"],["li","Liechtenstein"],["lt","Lituania"],["lu","Lussemburgo"],["mk","Macedonia del Nord"],["mg","Madagascar"],["mw","Malawi"],["my","Malesia"],["mv","Maldive"],["ml","Mali"],["mt","Malta"],["ma","Marocco"],["mr","Mauritania"],["mu","Mauritius"],["mx","Messico"],["fm","Micronesia"],["md","Moldavia"],["mc","Monaco"],["mn","Mongolia"],["me","Montenegro"],["mz","Mozambico"],["mm","Myanmar"],["na","Namibia"],["nr","Nauru"],["np","Nepal"],["ni","Nicaragua"],["ne","Niger"],["ng","Nigeria"],["no","Norvegia"],["nz","Nuova Zelanda"],["nl","Paesi Bassi"],["om","Oman"],["pk","Pakistan"],["pw","Palau"],["pa","Panama"],["pg","Papua Nuova Guinea"],["py","Paraguay"],["pe","Perù"],["pl","Polonia"],["pt","Portogallo"],["qa","Qatar"],["gb","Regno Unito"],["cf","Rep. Centrafricana"],["do","Rep. Dominicana"],["ro","Romania"],["rw","Ruanda"],["ru","Russia"],["kn","Saint Kitts e Nevis"],["lc","Saint Lucia"],["vc","Saint Vincent e Grenadine"],["ws","Samoa"],["sm","San Marino"],["st","São Tomé e Príncipe"],["sn","Senegal"],["rs","Serbia"],["sc","Seychelles"],["sl","Sierra Leone"],["sg","Singapore"],["sy","Siria"],["sk","Slovacchia"],["si","Slovenia"],["so","Somalia"],["es","Spagna"],["lk","Sri Lanka"],["us","Stati Uniti"],["za","Sudafrica"],["ss","Sud Sudan"],["sd","Sudan"],["sr","Suriname"],["se","Svezia"],["ch","Svizzera"],["tj","Tagikistan"],["tz","Tanzania"],["th","Thailandia"],["tl","Timor Est"],["tg","Togo"],["to","Tonga"],["tt","Trinidad e Tobago"],["tn","Tunisia"],["tr","Turchia"],["tm","Turkmenistan"],["tv","Tuvalu"],["ua","Ucraina"],["ug","Uganda"],["hu","Ungheria"],["uy","Uruguay"],["uz","Uzbekistan"],["vu","Vanuatu"],["ve","Venezuela"],["vn","Vietnam"],["ye","Yemen"],["zm","Zambia"],["zw","Zimbabwe"]] });
+
 
 const $ = id => document.getElementById(id);
 let levelIdx = 0, deck = [], pos = 0, revealed = false;
@@ -129,7 +134,7 @@ function show(which) {
 // Menu
 LEVELS.forEach((l, i) => {
   const b = document.createElement("button");
-  b.className = "lvl";
+  b.className = "lvl" + (l.speciale ? " speciale" : "");
   b.innerHTML = `<span>${l.nome}<br><small>${l.desc}</small></span><small>${l.bandiere.length} bandiere</small>`;
   b.onclick = () => start(i);
   $("levels").appendChild(b);
